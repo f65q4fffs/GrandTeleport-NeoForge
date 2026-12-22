@@ -134,5 +134,14 @@
   "gtalike_teleport.option.modded_commands": "Komendy TP z modów",
   "gtalike_teleport.tooltip.duration_ticks": "Czas w tickach gry (20 ticków = 1 sekunda).",
   "gtalike_teleport.tooltip.hide_player_ticks": "Liczba ticków ukrycia modelu gracza na starcie.",
-  "gtalike_teleport.tooltip.modded_commands": "Lista po przecinku przechwytywana przy aktywnych zewnętrznych TP."
+  "gtalike_teleport.tooltip.modded_commands": "Lista po przecinku przechwytywana przy aktywnych zewnętrznych TP.",
+  "gtalike_teleport.option.anti_xray_cave": "Blokada w jaskiniach",
+  "gtalike_teleport.option.respawn_transition": "Przejście przy odrodzeniu",
+  "gtalike_teleport.option.sequence_speed": "Prędkość sekwencji",
+  "gtalike_teleport.tooltip.anti_xray_cave": "Zapobiega przenikaniu kamery przez sufity jaskiń (anty X-Ray).",
+  "gtalike_teleport.tooltip.respawn_transition": "Odtwarza filmowe przejście po odrodzeniu.",
+  "key.categories.gtalike_teleport": "Grand Teleport",
+  "key.gtalike_teleport.skip": "Pomiń animację",
+  "gtalike_teleport.option.chunk_load_delay": "Opóźnienie chunków",
+  "gtalike_teleport.tooltip.chunk_load_delay": "Dodatkowe ticki oczekiwania po TP na załadowanie chunków."
 }

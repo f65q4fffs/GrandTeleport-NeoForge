@@ -51,6 +51,16 @@ public final class GtaLikeTeleportConfig {
     private static final String MODDED_TELEPORT_COMMANDS_KEY = "moddedTeleportCommands";
     public static final String DEFAULT_MODDED_TELEPORT_COMMANDS = "home,spawn,back,rtp,tpa,tpahere,tpaccept,warp";
     private static final String FALLBACK_CHUNK_FADE_ENABLED_KEY = "fallbackChunkFadeEnabled";
+    private static final String SEQUENCE_SPEED_MULTIPLIER_KEY = "sequenceSpeedMultiplier";
+    private static final String RESPAWN_TRANSITION_ENABLED_KEY = "respawnTransitionEnabled";
+    private static final String ANTI_XRAY_CAVE_CLAMP_ENABLED_KEY = "antiXrayCaveClampEnabled";
+    private static final String CHUNK_LOAD_DELAY_TICKS_KEY = "chunkLoadDelayTicks";
+    private static final int MIN_CHUNK_LOAD_DELAY_TICKS = 0;
+    private static final int MAX_CHUNK_LOAD_DELAY_TICKS = 100;
+    private static final int DEFAULT_CHUNK_LOAD_DELAY_TICKS = 0;
+    private static final double MIN_SEQUENCE_SPEED = 0.5D;
+    private static final double MAX_SEQUENCE_SPEED = 3.0D;
+    private static final double DEFAULT_SEQUENCE_SPEED = 1.0D;
     private static final String CONFIG_LAYOUT_EDITOR_BUTTON_VISIBLE_KEY = "configLayoutEditorButtonVisible";
     private static final String CONFIG_LAYOUT_DEBUG_ENABLED_KEY = "configLayoutDebugEnabled";
     private static final String CONFIG_LAYOUT_ASPECT_LOCKED_KEY = "configLayoutAspectLocked";
@@ -244,6 +254,10 @@ zoomStageGlideTicks=13
     private static boolean externalTeleportTransitionsEnabled = true;
     private static List<String> moddedTeleportCommands = parseCommandList(DEFAULT_MODDED_TELEPORT_COMMANDS);
     private static boolean fallbackChunkFadeEnabled = false;
+    private static double sequenceSpeedMultiplier = DEFAULT_SEQUENCE_SPEED;
+    private static boolean respawnTransitionEnabled = false;
+    private static boolean antiXrayCaveClampEnabled = true;
+    private static int chunkLoadDelayTicks = DEFAULT_CHUNK_LOAD_DELAY_TICKS;
     private static boolean configLayoutEditorButtonVisible = false;
     private static boolean configLayoutDebugEnabled = false;
     private static boolean configLayoutAspectLocked = true;
@@ -928,6 +942,66 @@ zoomStageGlideTicks=13
         return save();
     }
 
+    public static double getSequenceSpeedMultiplier() {
+        return sequenceSpeedMultiplier;
+    }
+
+    public static double getMinSequenceSpeed() {
+        return MIN_SEQUENCE_SPEED;
+    }
+
+    public static double getMaxSequenceSpeed() {
+        return MAX_SEQUENCE_SPEED;
+    }
+
+    public static double getDefaultSequenceSpeed() {
+        return DEFAULT_SEQUENCE_SPEED;
+    }
+
+    public static boolean setSequenceSpeedMultiplier(double speed) {
+        sequenceSpeedMultiplier = Math.round(clamp(speed, MIN_SEQUENCE_SPEED, MAX_SEQUENCE_SPEED) * 10.0D) / 10.0D;
+        return save();
+    }
+
+    public static boolean isRespawnTransitionEnabled() {
+        return respawnTransitionEnabled;
+    }
+
+    public static boolean setRespawnTransitionEnabled(boolean enabled) {
+        respawnTransitionEnabled = enabled;
+        return save();
+    }
+
+    public static boolean isAntiXrayCaveClampEnabled() {
+        return antiXrayCaveClampEnabled;
+    }
+
+    public static boolean setAntiXrayCaveClampEnabled(boolean enabled) {
+        antiXrayCaveClampEnabled = enabled;
+        return save();
+    }
+
+    public static int getChunkLoadDelayTicks() {
+        return chunkLoadDelayTicks;
+    }
+
+    public static int getMinChunkLoadDelayTicks() {
+        return MIN_CHUNK_LOAD_DELAY_TICKS;
+    }
+
+    public static int getMaxChunkLoadDelayTicks() {
+        return MAX_CHUNK_LOAD_DELAY_TICKS;
+    }
+
+    public static int getDefaultChunkLoadDelayTicks() {
+        return DEFAULT_CHUNK_LOAD_DELAY_TICKS;
+    }
+
+    public static boolean setChunkLoadDelayTicks(int ticks) {
+        chunkLoadDelayTicks = clamp(ticks, MIN_CHUNK_LOAD_DELAY_TICKS, MAX_CHUNK_LOAD_DELAY_TICKS);
+        return save();
+    }
+
     public static double[] sanitizeStageHeights(double[] values) {
         double[] source = values == null || values.length < 3 ? DEFAULT_STAGE_HEIGHTS : values;
         double[] sanitized = new double[3];
@@ -1317,6 +1391,28 @@ zoomStageGlideTicks=13
                 FALLBACK_CHUNK_FADE_ENABLED_KEY,
                 Boolean.toString(fallbackChunkFadeEnabled)
         ));
+        sequenceSpeedMultiplier = readClampedDouble(
+                properties,
+                SEQUENCE_SPEED_MULTIPLIER_KEY,
+                sequenceSpeedMultiplier,
+                MIN_SEQUENCE_SPEED,
+                MAX_SEQUENCE_SPEED
+        );
+        respawnTransitionEnabled = Boolean.parseBoolean(properties.getProperty(
+                RESPAWN_TRANSITION_ENABLED_KEY,
+                Boolean.toString(respawnTransitionEnabled)
+        ));
+        antiXrayCaveClampEnabled = Boolean.parseBoolean(properties.getProperty(
+                ANTI_XRAY_CAVE_CLAMP_ENABLED_KEY,
+                Boolean.toString(antiXrayCaveClampEnabled)
+        ));
+        chunkLoadDelayTicks = readClampedInt(
+                properties,
+                CHUNK_LOAD_DELAY_TICKS_KEY,
+                chunkLoadDelayTicks,
+                MIN_CHUNK_LOAD_DELAY_TICKS,
+                MAX_CHUNK_LOAD_DELAY_TICKS
+        );
         configLayoutEditorButtonVisible = Boolean.parseBoolean(properties.getProperty(
                 CONFIG_LAYOUT_EDITOR_BUTTON_VISIBLE_KEY,
                 Boolean.toString(configLayoutEditorButtonVisible)
@@ -1679,6 +1775,10 @@ zoomStageGlideTicks=13
         properties.setProperty(EXTERNAL_TELEPORT_TRANSITIONS_ENABLED_KEY, Boolean.toString(externalTeleportTransitionsEnabled));
         properties.setProperty(MODDED_TELEPORT_COMMANDS_KEY, String.join(",", moddedTeleportCommands));
         properties.setProperty(FALLBACK_CHUNK_FADE_ENABLED_KEY, Boolean.toString(fallbackChunkFadeEnabled));
+        properties.setProperty(SEQUENCE_SPEED_MULTIPLIER_KEY, Double.toString(sequenceSpeedMultiplier));
+        properties.setProperty(RESPAWN_TRANSITION_ENABLED_KEY, Boolean.toString(respawnTransitionEnabled));
+        properties.setProperty(ANTI_XRAY_CAVE_CLAMP_ENABLED_KEY, Boolean.toString(antiXrayCaveClampEnabled));
+        properties.setProperty(CHUNK_LOAD_DELAY_TICKS_KEY, Integer.toString(chunkLoadDelayTicks));
         properties.setProperty(TRANSITION_PRESET_KEY, transitionPreset);
         properties.setProperty(SOUND_PACK_KEY, soundPack);
         properties.setProperty(ENABLE_SHUTTER_FLASH_KEY, Boolean.toString(enableShutterFlash));

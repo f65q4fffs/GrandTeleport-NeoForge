@@ -134,5 +134,14 @@
   "gtalike_teleport.option.modded_commands": "모드 TP 명령어",
   "gtalike_teleport.tooltip.duration_ticks": "게임 틱 단위 (20틱 = 1초).",
   "gtalike_teleport.tooltip.hide_player_ticks": "전환 시작 시 플레이어 모델을 숨길 틱 수.",
-  "gtalike_teleport.tooltip.modded_commands": "외부 텔레포트 ON 시 클라이언트에서 감지할 쉼표 구분 목록."
+  "gtalike_teleport.tooltip.modded_commands": "외부 텔레포트 ON 시 클라이언트에서 감지할 쉼표 구분 목록.",
+  "gtalike_teleport.option.anti_xray_cave": "동굴 천장 관통 방지",
+  "gtalike_teleport.option.respawn_transition": "리스폰 전환",
+  "gtalike_teleport.option.sequence_speed": "연출 속도",
+  "gtalike_teleport.tooltip.anti_xray_cave": "동굴에서 카메라가 천장을 뚫고 올라가는 것을 방지합니다.",
+  "gtalike_teleport.tooltip.respawn_transition": "사망 후 리스폰 시 시네마틱 전환을 재생합니다.",
+  "key.categories.gtalike_teleport": "Grand Teleport",
+  "key.gtalike_teleport.skip": "연출 건너뛰기",
+  "gtalike_teleport.option.chunk_load_delay": "청크 로딩 지연",
+  "gtalike_teleport.tooltip.chunk_load_delay": "청크가 로드되도록 TP 후 추가로 대기할 틱 수."
 }

@@ -134,5 +134,14 @@
   "gtalike_teleport.option.modded_commands": "Команды TP из модов",
   "gtalike_teleport.tooltip.duration_ticks": "Длительность в игровых тиках (20 тиков = 1 сек).",
   "gtalike_teleport.tooltip.hide_player_ticks": "Сколько тиков скрывать модель игрока в начале.",
-  "gtalike_teleport.tooltip.modded_commands": "Список команд через запятую для перехвата на клиенте."
+  "gtalike_teleport.tooltip.modded_commands": "Список команд через запятую для перехвата на клиенте.",
+  "gtalike_teleport.option.anti_xray_cave": "Ограничение в пещерах",
+  "gtalike_teleport.option.respawn_transition": "Переход при возрождении",
+  "gtalike_teleport.option.sequence_speed": "Скорость последовательности",
+  "gtalike_teleport.tooltip.anti_xray_cave": "Не даёт камере проходить сквозь потолок пещеры (анти X-Ray).",
+  "gtalike_teleport.tooltip.respawn_transition": "Воспроизводит кинематографический переход при возрождении.",
+  "key.categories.gtalike_teleport": "Grand Teleport",
+  "key.gtalike_teleport.skip": "Пропустить анимацию",
+  "gtalike_teleport.option.chunk_load_delay": "Задержка загрузки чанков",
+  "gtalike_teleport.tooltip.chunk_load_delay": "Дополнительные тики ожидания после ТП для загрузки чанков."
 }

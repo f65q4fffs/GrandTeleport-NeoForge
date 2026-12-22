@@ -134,5 +134,14 @@
   "gtalike_teleport.option.modded_commands": "Modded TP commands",
   "gtalike_teleport.tooltip.duration_ticks": "Duration in game ticks (20 ticks = 1 second).",
   "gtalike_teleport.tooltip.hide_player_ticks": "Number of ticks to hide your player model at transition start.",
-  "gtalike_teleport.tooltip.modded_commands": "Comma-separated commands intercepted on client when External Teleports is ON."
+  "gtalike_teleport.tooltip.modded_commands": "Comma-separated commands intercepted on client when External Teleports is ON.",
+  "gtalike_teleport.option.anti_xray_cave": "Cave ceiling clamp",
+  "gtalike_teleport.option.respawn_transition": "Respawn transition",
+  "gtalike_teleport.option.sequence_speed": "Sequence speed",
+  "gtalike_teleport.tooltip.anti_xray_cave": "Prevent the camera from clipping through ceilings in caves (anti X-Ray).",
+  "gtalike_teleport.tooltip.respawn_transition": "Play the cinematic camera transition when respawning after death.",
+  "key.categories.gtalike_teleport": "Grand Teleport",
+  "key.gtalike_teleport.skip": "Skip teleport cinematic",
+  "gtalike_teleport.option.chunk_load_delay": "Chunk load delay",
+  "gtalike_teleport.tooltip.chunk_load_delay": "Extra wait ticks after teleport before descending, to let chunks finish loading."
 }

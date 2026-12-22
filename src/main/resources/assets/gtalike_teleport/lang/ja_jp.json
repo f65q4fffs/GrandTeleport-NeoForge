@@ -134,5 +134,14 @@
   "gtalike_teleport.option.modded_commands": "MODテレポートコマンド",
   "gtalike_teleport.tooltip.duration_ticks": "ゲームtick単位（20 tick = 1秒）。",
   "gtalike_teleport.tooltip.hide_player_ticks": "遷移開始時に自分のモデルを隠すtick数。",
-  "gtalike_teleport.tooltip.modded_commands": "外部テレポートON時に検出するカンマ区切りコマンド。"
+  "gtalike_teleport.tooltip.modded_commands": "外部テレポートON時に検出するカンマ区切りコマンド。",
+  "gtalike_teleport.option.anti_xray_cave": "洞窟天井クリップ防止",
+  "gtalike_teleport.option.respawn_transition": "リスポーン演出",
+  "gtalike_teleport.option.sequence_speed": "演出速度",
+  "gtalike_teleport.tooltip.anti_xray_cave": "洞窟内でカメラが天井を突き抜けるのを防ぎます。",
+  "gtalike_teleport.tooltip.respawn_transition": "死亡後のリスポーン時にカメラ演出を再生します。",
+  "key.categories.gtalike_teleport": "Grand Teleport",
+  "key.gtalike_teleport.skip": "演出をスキップ",
+  "gtalike_teleport.option.chunk_load_delay": "チャンク読込遅延",
+  "gtalike_teleport.tooltip.chunk_load_delay": "TP後にチャンク読み込みを待つ追加tick数。"
 }

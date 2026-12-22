@@ -134,5 +134,14 @@
   "gtalike_teleport.option.modded_commands": "Comandos TP de mods",
   "gtalike_teleport.tooltip.duration_ticks": "Duração em ticks do jogo (20 ticks = 1 segundo).",
   "gtalike_teleport.tooltip.hide_player_ticks": "Ticks para ocultar o modelo do jogador no início.",
-  "gtalike_teleport.tooltip.modded_commands": "Comandos separados por vírgula se Teleporte externo estiver ON."
+  "gtalike_teleport.tooltip.modded_commands": "Comandos separados por vírgula se Teleporte externo estiver ON.",
+  "gtalike_teleport.option.anti_xray_cave": "Limite em cavernas",
+  "gtalike_teleport.option.respawn_transition": "Transição ao renascer",
+  "gtalike_teleport.option.sequence_speed": "Velocidade da sequência",
+  "gtalike_teleport.tooltip.anti_xray_cave": "Impede que a câmera atravesse o teto de cavernas (anti X-Ray).",
+  "gtalike_teleport.tooltip.respawn_transition": "Reproduz a transição cinemática ao renascer após a morte.",
+  "key.categories.gtalike_teleport": "Grand Teleport",
+  "key.gtalike_teleport.skip": "Pular cinemática",
+  "gtalike_teleport.option.chunk_load_delay": "Atraso de chunks",
+  "gtalike_teleport.tooltip.chunk_load_delay": "Ticks extras de espera após o TP para carregar os chunks."
 }

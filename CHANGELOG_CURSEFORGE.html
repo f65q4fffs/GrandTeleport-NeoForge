@@ -1,18 +1,24 @@
-<h2>neoforge-1.0.2-beta.1</h2>
+<h2>neoforge-1.0.2</h2>
 
 <h3>English</h3>
 
 <p><strong>Added</strong></p>
 <ul>
-  <li>Per-dimension Smooth Zoom option for zoom-out and zoom-in phases (PR #7 by Baoshuo01).</li>
-  <li>Configurable modded teleport commands (<code>moddedTeleportCommands</code>) intercepted on client when External Teleports is enabled (credits: hennytechbenny fork).</li>
-  <li>Simplified Chinese (<code>zh_cn</code>, PR #3 by Baoshuo01) and 9 additional common languages (<code>de_de</code>, <code>es_es</code>, <code>it_it</code>, <code>ja_jp</code>, <code>ko_kr</code>, <code>pl_pl</code>, <code>pt_br</code>, <code>ru_ru</code>, <code>zh_tw</code>) — 12 languages total.</li>
+  <li>Per-dimension <strong>Smooth Zoom</strong> option for zoom-out and zoom-in phases (PR #7 by Baoshuo01).</li>
+  <li>Configurable modded teleport commands (<code>moddedTeleportCommands</code>) intercepted on the client when External Teleports is enabled (inspired by hennytechbenny's fork).</li>
+  <li><strong>Skip cinematic</strong> keybind (<code>key.gtalike_teleport.skip</code>, default: <strong>Space</strong>, rebindable in Controls).</li>
+  <li>Global <strong>Sequence speed</strong> slider (<code>0.5x–3.0x</code>) in the Durations tab.</li>
+  <li><strong>Chunk load delay</strong> slider (<code>0–100</code> ticks) in the Durations tab to wait for chunks after teleport before descending.</li>
+  <li>Optional <strong>Respawn transition</strong> (plays the cinematic transition after respawning).</li>
+  <li><strong>Cave ceiling clamp</strong> (anti X-Ray) enabled by default to keep the camera below solid cave ceilings.</li>
+  <li>Simplified Chinese (<code>zh_cn</code>, PR #3 by Baoshuo01) plus 9 additional languages (<code>de_de</code>, <code>es_es</code>, <code>it_it</code>, <code>ja_jp</code>, <code>ko_kr</code>, <code>pl_pl</code>, <code>pt_br</code>, <code>ru_ru</code>, <code>zh_tw</code>) — <strong>12 languages total</strong>.</li>
 </ul>
 
 <p><strong>Fixed</strong></p>
 <ul>
-  <li>NeoForge loader crash <code>Illegal version number specified neoforge-1.0.1</code> (Issues #4, #9, #10): <code>neoforge.mods.toml</code> now uses pure SemVer while keeping the <code>neoforge-</code> prefix for JAR/release naming.</li>
-  <li>Dedicated server startup crash due to client-side <code>Screen</code> loading (Issue #8): isolated client entry point into <code>GtaLikeTeleportClientEntry</code>.</li>
+  <li>NeoForge loader crash <code>Illegal version number specified neoforge-1.0.1</code> (Issues #4, #9, #10; PR #5): <code>neoforge.mods.toml</code> now uses pure SemVer (<code>1.0.2</code>) while keeping the <code>neoforge-</code> prefix for JAR and release naming.</li>
+  <li>Dedicated server startup crash due to client-side <code>Screen</code> loading (Issue #8): client-only registration and <code>IConfigScreenFactory</code> isolated in <code>GtaLikeTeleportClientEntry</code>.</li>
+  <li>Added client-side validation for server teleport payloads (<code>requestId &gt; 0</code>, duplicate rejection, finite coordinates).</li>
 </ul>
 
 <p><strong>Changed</strong></p>
@@ -26,18 +32,24 @@
 
 <p><strong>Ajouts</strong></p>
 <ul>
-  <li>Option de zoom fluide (<em>Smooth Zoom</em>) par dimension pour le dézoom et le zoom (PR #7 par Baoshuo01).</li>
-  <li>Liste configurable de commandes de téléportation moddées (<code>moddedTeleportCommands</code>) interceptées côté client si les téléportations externes sont actives (crédits : fork hennytechbenny).</li>
-  <li>Chinois simplifié (<code>zh_cn</code>, PR #3 par Baoshuo01) et 9 autres langues courantes (<code>de_de</code>, <code>es_es</code>, <code>it_it</code>, <code>ja_jp</code>, <code>ko_kr</code>, <code>pl_pl</code>, <code>pt_br</code>, <code>ru_ru</code>, <code>zh_tw</code>) — 12 langues au total.</li>
+  <li>Option <strong>Smooth Zoom</strong> (zoom fluide) par dimension pour le dézoom et le zoom (PR #7 par Baoshuo01).</li>
+  <li>Liste configurable de commandes de téléportation moddées (<code>moddedTeleportCommands</code>) interceptées côté client si les téléportations externes sont actives (inspiré du fork hennytechbenny).</li>
+  <li>Touche pour <strong>passer la cinématique</strong> (<code>key.gtalike_teleport.skip</code>, défaut : <strong>Espace</strong>, rebindable dans les Contrôles).</li>
+  <li>Slider global <strong>Vitesse de séquence</strong> (<code>0.5x–3.0x</code>) dans l'onglet Durées.</li>
+  <li>Slider <strong>Délai chargement chunks</strong> (<code>0–100</code> ticks) dans l'onglet Durées pour laisser les chunks charger après la téléportation avant la descente.</li>
+  <li>Option <strong>Transition au respawn</strong> (joue la transition cinématique lors de la réapparition).</li>
+  <li><strong>Anti X-Ray grotte</strong> activé par défaut pour empêcher la caméra de traverser le plafond des grottes.</li>
+  <li>Chinois simplifié (<code>zh_cn</code>, PR #3 par Baoshuo01) et 9 langues supplémentaires (<code>de_de</code>, <code>es_es</code>, <code>it_it</code>, <code>ja_jp</code>, <code>ko_kr</code>, <code>pl_pl</code>, <code>pt_br</code>, <code>ru_ru</code>, <code>zh_tw</code>) — <strong>12 langues au total</strong>.</li>
 </ul>
 
 <p><strong>Corrections</strong></p>
 <ul>
-  <li>Crash au chargement NeoForge <code>Illegal version number specified neoforge-1.0.1</code> (Issues #4, #9, #10) : <code>neoforge.mods.toml</code> utilise désormais un SemVer pur tout en conservant le préfixe <code>neoforge-</code> pour le JAR et la release.</li>
-  <li>Crash au démarrage sur serveur dédié dû au chargement de la classe client <code>Screen</code> (Issue #8) : isolation de l'initialisation client dans <code>GtaLikeTeleportClientEntry</code>.</li>
+  <li>Crash au chargement NeoForge <code>Illegal version number specified neoforge-1.0.1</code> (Issues #4, #9, #10 ; PR #5) : <code>neoforge.mods.toml</code> utilise désormais un SemVer pur (<code>1.0.2</code>) tout en conservant le préfixe <code>neoforge-</code> pour le JAR et la release.</li>
+  <li>Crash au démarrage sur serveur dédié dû au chargement de la classe client <code>Screen</code> (Issue #8) : initialisation client et <code>IConfigScreenFactory</code> isolées dans <code>GtaLikeTeleportClientEntry</code>.</li>
+  <li>Validation côté client des paquets serveur de téléportation (<code>requestId &gt; 0</code>, rejet des doublons, coordonnées finies).</li>
 </ul>
 
 <p><strong>Modifications</strong></p>
 <ul>
-  <li>Refonte moderne et modulaire de l'écran de configuration : barre latérale avec icônes, zone de contenu défilable, barre inférieure fixe et pages séparées (Général, Hauteurs, Durées, Audio, Intégrations).</li>
+  <li>Refonte moderne et modulaire de l'écran de configuration : barre latérale gauche à icônes, zone centrale défilable, barre inférieure fixe et pages séparées (Général, Hauteurs, Durées, Audio, Intégrations).</li>
 </ul>

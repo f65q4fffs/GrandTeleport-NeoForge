@@ -134,5 +134,14 @@
   "gtalike_teleport.option.modded_commands": "Mod-TP-Befehle",
   "gtalike_teleport.tooltip.duration_ticks": "Dauer in Spiel-Ticks (20 Ticks = 1 Sekunde).",
   "gtalike_teleport.tooltip.hide_player_ticks": "Ticks, in denen das eigene Spielermodell ausgeblendet wird.",
-  "gtalike_teleport.tooltip.modded_commands": "Kommagetrennte Befehle, wenn Externe Teleports aktiv ist."
+  "gtalike_teleport.tooltip.modded_commands": "Kommagetrennte Befehle, wenn Externe Teleports aktiv ist.",
+  "gtalike_teleport.option.anti_xray_cave": "Höhlendecken-Sperre",
+  "gtalike_teleport.option.respawn_transition": "Respawn-Übergang",
+  "gtalike_teleport.option.sequence_speed": "Sequenzgeschwindigkeit",
+  "gtalike_teleport.tooltip.anti_xray_cave": "Verhindert, dass die Kamera durch Höhlendecken clippt (Anti X-Ray).",
+  "gtalike_teleport.tooltip.respawn_transition": "Spielt die Kameraanimation auch beim Respawnen ab.",
+  "key.categories.gtalike_teleport": "Grand Teleport",
+  "key.gtalike_teleport.skip": "Animation überspringen",
+  "gtalike_teleport.option.chunk_load_delay": "Chunk-Ladeverzögerung",
+  "gtalike_teleport.tooltip.chunk_load_delay": "Zusätzliche Warte-Ticks nach dem TP zum Laden der Chunks."
 }

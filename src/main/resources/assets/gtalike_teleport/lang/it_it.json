@@ -134,5 +134,14 @@
   "gtalike_teleport.option.modded_commands": "Comandi TP mod",
   "gtalike_teleport.tooltip.duration_ticks": "Durata in tick di gioco (20 tick = 1 secondo).",
   "gtalike_teleport.tooltip.hide_player_ticks": "Tick per nascondere il modello giocatore all'avvio.",
-  "gtalike_teleport.tooltip.modded_commands": "Comandi separati da virgola intercettati se attivo."
+  "gtalike_teleport.tooltip.modded_commands": "Comandi separati da virgola intercettati se attivo.",
+  "gtalike_teleport.option.anti_xray_cave": "Limite grotte",
+  "gtalike_teleport.option.respawn_transition": "Transizione al respawn",
+  "gtalike_teleport.option.sequence_speed": "Velocità sequenza",
+  "gtalike_teleport.tooltip.anti_xray_cave": "Impedisce alla telecamera di attraversare i soffitti delle grotte.",
+  "gtalike_teleport.tooltip.respawn_transition": "Riproduce la transizione cinematica quando si rinasce.",
+  "key.categories.gtalike_teleport": "Grand Teleport",
+  "key.gtalike_teleport.skip": "Salta cinematica",
+  "gtalike_teleport.option.chunk_load_delay": "Ritardo caricamento chunk",
+  "gtalike_teleport.tooltip.chunk_load_delay": "Tick di attesa extra dopo il TP per caricare i chunk."
 }

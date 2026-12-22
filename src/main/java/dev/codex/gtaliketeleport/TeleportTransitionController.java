@@ -255,6 +255,23 @@ public final class TeleportTransitionController {
         return pendingAction != null;
     }
 
+    public static void skip(Minecraft client) {
+        if (!isRunning()) {
+            return;
+        }
+        if (!commandSent) {
+            commandSent = true;
+            runPendingAction();
+        }
+        if (!cameraReleased) {
+            cameraReleased = true;
+            restoreCameraType(client);
+            restoreSmartCull(client);
+            SodiumCompat.endTransition();
+        }
+        clear(client);
+    }
+
     static float getProgress() {
         if (!isRunning()) {
             return 0.0F;
@@ -1169,11 +1186,19 @@ public final class TeleportTransitionController {
                 || tick == pushEnd;
     }
 
+    private static int scaleDurationTicks(int baseTicks) {
+        double speed = GtaLikeTeleportConfig.getSequenceSpeedMultiplier();
+        if (speed <= 0.0D) {
+            return Math.max(1, baseTicks);
+        }
+        return Math.max(1, (int) Math.round(baseTicks / speed));
+    }
+
     private static int getPullStageTick(int stageIndex) {
         int[] stageTicks = GtaLikeTeleportConfig.getZoomOutStageTicks();
         int offset = 0;
         for (int i = 0; i < stageIndex && i < stageTicks.length; i++) {
-            offset += stageTicks[i];
+            offset += scaleDurationTicks(stageTicks[i]);
         }
         return getPullStartTick() + offset;
     }
@@ -1182,7 +1207,7 @@ public final class TeleportTransitionController {
         int[] stageTicks = GtaLikeTeleportConfig.getZoomInStageTicks();
         int offset = 0;
         for (int i = 0; i < stageIndex && i < stageTicks.length; i++) {
-            offset += stageTicks[i];
+            offset += scaleDurationTicks(stageTicks[i]);
         }
         return getPushStartTick() + offset;
     }
@@ -1190,7 +1215,7 @@ public final class TeleportTransitionController {
     private static int getZoomInStageTickLength(int stageIndex) {
         int[] stageTicks = GtaLikeTeleportConfig.getZoomInStageTicks();
         if (stageIndex >= 0 && stageIndex < stageTicks.length) {
-            return Math.max(1, stageTicks[stageIndex]);
+            return scaleDurationTicks(stageTicks[stageIndex]);
         }
         return 1;
     }
@@ -1369,13 +1394,13 @@ public final class TeleportTransitionController {
     }
 
     private static int getBodyHoldTicks() {
-        return GtaLikeTeleportConfig.getBodyGlideTicks();
+        return scaleDurationTicks(GtaLikeTeleportConfig.getBodyGlideTicks());
     }
 
     private static int getPullTicks() {
         int total = 0;
         for (int stageTick : GtaLikeTeleportConfig.getZoomOutStageTicks()) {
-            total += stageTick;
+            total += scaleDurationTicks(stageTick);
         }
         return Math.max(1, total);
     }
@@ -1383,13 +1408,13 @@ public final class TeleportTransitionController {
     private static int getPushTicks() {
         int total = 0;
         for (int stageTick : GtaLikeTeleportConfig.getZoomInStageTicks()) {
-            total += stageTick;
+            total += scaleDurationTicks(stageTick);
         }
         return Math.max(1, total);
     }
 
     private static int getFixedTotalTicks() {
-        return EXIT_BODY_TICKS + getBodyHoldTicks() + getPullTicks() + getPreTravelWaitTicks() + getPrePushWaitTicks() + getPushTicks() + getBodyHoldTicks() + ENTER_BODY_TICKS;
+        return scaleDurationTicks(EXIT_BODY_TICKS) + getBodyHoldTicks() + getPullTicks() + getPreTravelWaitTicks() + getPrePushWaitTicks() + getPushTicks() + getBodyHoldTicks() + scaleDurationTicks(ENTER_BODY_TICKS);
     }
 
     private static double getBodyCameraHeight() {
@@ -1417,7 +1442,8 @@ public final class TeleportTransitionController {
     }
 
     private static int getPrePushWaitTicks() {
-        return skipTravel ? CROSS_DIMENSION_WAIT_TICKS : PRE_PUSH_WAIT_TICKS;
+        int base = skipTravel ? CROSS_DIMENSION_WAIT_TICKS : PRE_PUSH_WAIT_TICKS;
+        return base + GtaLikeTeleportConfig.getChunkLoadDelayTicks();
     }
 
     private static int getTravelStartTick() {

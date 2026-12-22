@@ -38,6 +38,22 @@ public final class GeneralConfigPage {
                 GtaLikeTeleportConfig::setCrossDimensionTravelEnabled
         );
 
+        ctx.addToggleRow(
+                Component.translatable("gtalike_teleport.option.respawn_transition"),
+                Component.translatable("gtalike_teleport.tooltip.respawn_transition"),
+                GtaLikeTeleportConfig.isRespawnTransitionEnabled(),
+                GtaLikeTeleportConfig::setRespawnTransitionEnabled
+        );
+
+        ctx.addToggleRow(
+                Component.translatable("gtalike_teleport.option.anti_xray_cave"),
+                Component.translatable("gtalike_teleport.tooltip.anti_xray_cave"),
+                GtaLikeTeleportConfig.isAntiXrayCaveClampEnabled(),
+                GtaLikeTeleportConfig::setAntiXrayCaveClampEnabled
+        );
+
+        ctx.space(6);
+
         ctx.space(6);
 
         String currentPreset = normalizePreset(GtaLikeTeleportConfig.getTransitionPreset());
@@ -58,6 +74,8 @@ public final class GeneralConfigPage {
         GtaLikeTeleportConfig.setEffectEnabled(true);
         GtaLikeTeleportConfig.setPlayerFreezeEnabled(true);
         GtaLikeTeleportConfig.setCrossDimensionTravelEnabled(false);
+        GtaLikeTeleportConfig.setRespawnTransitionEnabled(false);
+        GtaLikeTeleportConfig.setAntiXrayCaveClampEnabled(true);
         GtaLikeTeleportConfig.applyPreset("classic");
     }
 

@@ -14,6 +14,37 @@ public final class DurationsConfigPage {
                 Component.translatable("gtalike_teleport.config.durations.desc")
         );
 
+        SingleValueSlider speedSlider = new SingleValueSlider(
+                ctx.x(), ctx.y(), ctx.width(),
+                Component.translatable("gtalike_teleport.option.sequence_speed"),
+                GtaLikeTeleportConfig.getSequenceSpeedMultiplier(),
+                GtaLikeTeleportConfig.getMinSequenceSpeed(),
+                GtaLikeTeleportConfig.getMaxSequenceSpeed(),
+                0.1D,
+                false,
+                "x",
+                GtaLikeTeleportConfig::setSequenceSpeedMultiplier
+        );
+        ctx.addWidget(speedSlider);
+        ctx.space(SingleValueSlider.HEIGHT + 6);
+
+        SingleValueSlider chunkDelaySlider = new SingleValueSlider(
+                ctx.x(), ctx.y(), ctx.width(),
+                Component.translatable("gtalike_teleport.option.chunk_load_delay"),
+                GtaLikeTeleportConfig.getChunkLoadDelayTicks(),
+                GtaLikeTeleportConfig.getMinChunkLoadDelayTicks(),
+                GtaLikeTeleportConfig.getMaxChunkLoadDelayTicks(),
+                1.0D,
+                true,
+                "t",
+                value -> GtaLikeTeleportConfig.setChunkLoadDelayTicks((int) Math.round(value))
+        );
+        chunkDelaySlider.setTooltip(net.minecraft.client.gui.components.Tooltip.create(
+                Component.translatable("gtalike_teleport.tooltip.chunk_load_delay")
+        ));
+        ctx.addWidget(chunkDelaySlider);
+        ctx.space(SingleValueSlider.HEIGHT + 8);
+
         int[] outTicks = GtaLikeTeleportConfig.getZoomOutStageTicks();
         int[] inTicks = GtaLikeTeleportConfig.getZoomInStageTicks();
 
@@ -119,6 +150,8 @@ public final class DurationsConfigPage {
         GtaLikeTeleportConfig.setBodyGlideHeight(GtaLikeTeleportConfig.getDefaultBodyGlideHeight());
         GtaLikeTeleportConfig.setBodyGlideTicks(GtaLikeTeleportConfig.getDefaultBodyGlideTicks());
         GtaLikeTeleportConfig.setLocalPlayerHideTicks(GtaLikeTeleportConfig.getDefaultLocalPlayerHideTicks());
+        GtaLikeTeleportConfig.setSequenceSpeedMultiplier(GtaLikeTeleportConfig.getDefaultSequenceSpeed());
+        GtaLikeTeleportConfig.setChunkLoadDelayTicks(GtaLikeTeleportConfig.getDefaultChunkLoadDelayTicks());
     }
 
     private static void updateTick(boolean zoomOut, int index, String raw) {

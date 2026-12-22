@@ -133,5 +133,14 @@
   "gtalike_teleport.option.modded_commands": "模组传送命令",
   "gtalike_teleport.tooltip.duration_ticks": "以游戏 tick 为单位（20 tick = 1 秒）。",
   "gtalike_teleport.tooltip.hide_player_ticks": "转场开始时隐藏玩家模型的 tick 数。",
-  "gtalike_teleport.tooltip.modded_commands": "开启外部传送时在客户端拦截的逗号分隔命令列表。"
+  "gtalike_teleport.tooltip.modded_commands": "开启外部传送时在客户端拦截的逗号分隔命令列表。",
+  "gtalike_teleport.option.anti_xray_cave": "洞穴顶棚防穿模",
+  "gtalike_teleport.option.respawn_transition": "重生转场",
+  "gtalike_teleport.option.sequence_speed": "转场速度",
+  "gtalike_teleport.tooltip.anti_xray_cave": "防止摄像机在洞穴中穿过顶棚造成透视。",
+  "gtalike_teleport.tooltip.respawn_transition": "死亡重生时播放电影化摄像机转场。",
+  "key.categories.gtalike_teleport": "Grand Teleport",
+  "key.gtalike_teleport.skip": "跳过传送过场",
+  "gtalike_teleport.option.chunk_load_delay": "区块加载延迟",
+  "gtalike_teleport.tooltip.chunk_load_delay": "传送后额外等待的 tick 数，以便区块完成加载。"
 }

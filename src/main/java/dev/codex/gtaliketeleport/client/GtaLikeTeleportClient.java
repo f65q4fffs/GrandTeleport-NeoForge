@@ -27,6 +27,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.client.event.ClientChatEvent;
+import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 import net.neoforged.neoforge.client.event.MovementInputUpdateEvent;
 import net.neoforged.neoforge.client.event.RenderGuiEvent;
 import net.neoforged.neoforge.client.event.RegisterClientCommandsEvent;
@@ -47,6 +48,7 @@ public final class GtaLikeTeleportClient {
     private static boolean bypassNextCommand;
     private static boolean bypassNextPacket;
     private static boolean bypassNextJourneyMapTeleport;
+    private static long lastHandledServerRequestId = -1L;
 
     private GtaLikeTeleportClient() {
     }
@@ -92,8 +94,38 @@ public final class GtaLikeTeleportClient {
     public static void onClientTickPost(ClientTickEvent.Post event) {
         Minecraft client = Minecraft.getInstance();
         if (client.level != null) {
+            if (TeleportTransitionController.isRunning()) {
+                while (GtaLikeTeleportClientEntry.SKIP_TRANSITION_KEY.consumeClick()) {
+                    TeleportTransitionController.skip(client);
+                    return;
+                }
+            } else {
+                while (GtaLikeTeleportClientEntry.SKIP_TRANSITION_KEY.consumeClick()) {
+                    // Drain stale presses outside transitions
+                }
+            }
             TeleportTransitionController.tick(client);
         }
+    }
+
+    @SubscribeEvent
+    public static void onClientPlayerClone(ClientPlayerNetworkEvent.Clone event) {
+        if (!GtaLikeTeleportConfig.isRespawnTransitionEnabled() || !GtaLikeTeleportConfig.isEffectEnabled()) {
+            return;
+        }
+        if (event.getOldPlayer() == null || !event.getOldPlayer().isDeadOrDying() || event.getNewPlayer() == null) {
+            return;
+        }
+        if (TeleportTransitionController.isRunning()) {
+            return;
+        }
+        Minecraft client = Minecraft.getInstance();
+        if (client.level == null || client.getConnection() == null) {
+            return;
+        }
+        Vec3 respawnFeet = event.getNewPlayer().position();
+        String dimId = DimensionIds.fromResourceKey(event.getNewPlayer().level().dimension());
+        TeleportTransitionController.start(client, respawnFeet, dimId, () -> {});
     }
 
     @SubscribeEvent
@@ -233,6 +265,17 @@ public final class GtaLikeTeleportClient {
 
     public static void handleServerTeleportRequest(GtaLikeTeleportNetworkPayloads.StartServerTeleportPayload payload) {
         Minecraft client = Minecraft.getInstance();
+        if (payload == null
+                || payload.requestId() <= 0L
+                || payload.requestId() == lastHandledServerRequestId
+                || !Double.isFinite(payload.x())
+                || !Double.isFinite(payload.y())
+                || !Double.isFinite(payload.z())
+                || client.player == null
+                || client.player.isDeadOrDying()) {
+            return;
+        }
+        lastHandledServerRequestId = payload.requestId();
         if (!shouldPlayServerTeleportTransition(client, payload.source())) {
             GtaLikeTeleportClientNetworking.sendServerTeleportAck(payload.requestId());
             return;
