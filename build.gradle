@@ -16,7 +16,8 @@ tasks.named('wrapper', Wrapper).configure {
     distributionType = Wrapper.DistributionType.BIN
 }
 
-version = mod_version
+def publishVersion = mod_version.toString().startsWith('neoforge-') ? mod_version.toString() : "neoforge-${mod_version}"
+version = publishVersion
 group = mod_group_id
 
 sourceSets.main.resources {

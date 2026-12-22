@@ -19,17 +19,25 @@ When a player teleports (via `/tp`, `/teleport`, or other supported means), the 
 ### Features
 
 * Bird's-eye camera zoom/dezoom effect and flyover transitions.
-* Configurable heights and transition speeds.
-* Distinct configurations for the Overworld, the Nether, and the End.
+* Optional per-dimension **Smooth Zoom** easing curves (Overworld, Nether, End).
+* Configurable heights, stage durations, global **Sequence Speed** (`0.5x–3.0x`), and **Chunk Load Delay** (`0–100` ticks).
+* Skip cinematic keybind (default: **Space**, rebindable in Controls).
+* Optional **Respawn transition** and **Cave ceiling clamp** (anti X-Ray).
+* Configurable modded teleport command interception (`home, spawn, back, rtp, tpa, tpahere, tpaccept, warp`).
+* Modern sidebar config screen (accessible via Mods menu or `/gtp config`).
+* Built-in sound modes: **GTA V**, **Default (Mod)**, and **OFF** (`/gtp sound gta|default|off`).
 * Option to freeze the player (movement and camera rotation) during the transition.
-* Inter-dimensional teleportation support.
-* Custom built-in sound effects.
+* Inter-dimensional teleportation support + Waystones & JourneyMap compatibility.
+* **12 languages included**: `en_us`, `fr_fr`, `zh_cn`, `zh_tw`, `es_es`, `de_de`, `pt_br`, `it_it`, `pl_pl`, `ru_ru`, `ja_jp`, `ko_kr`.
+* Safe on **dedicated servers** (client-only classes isolated).
 
 ### Commands
 
 * `/gtp on` or `/grandtp on` - Enable the transition.
 * `/gtp off` or `/grandtp off` - Disable the transition.
 * `/gtp status` or `/grandtp status` - Show the current mod status.
+* `/gtp config` - Open the in-game configuration screen.
+* `/gtp sound gta|default|off` - Switch sound mode.
 * `/gtp player_freeze on|off|status` - Enable/disable/check the player freeze status during transitions.
 
 ### Credits and License
@@ -58,17 +66,25 @@ Lorsque le joueur se téléporte (via `/tp`, `/teleport` ou d'autres moyens supp
 ### Fonctionnalités
 
 * Effet cinématique de zoom/dézoom vertical et déplacement de caméra en vol d'oiseau.
-* Hauteurs et transitions configurables.
-* Configurations distinctes pour l'Overworld, le Nether et l'End.
+* Option **Smooth Zoom** (zoom fluide) par dimension (Overworld, Nether, End).
+* Hauteurs, durées des paliers, **Vitesse de séquence** globale (`0.5x–3.0x`) et **Délai chargement chunks** (`0–100` ticks) configurables.
+* Touche pour **passer la cinématique** (défaut : **Espace**, modifiable dans les Contrôles).
+* Options **Transition au respawn** et **Anti X-Ray grotte** (plafond de caméra en souterrain).
+* Interception configurable des commandes de téléportation moddées (`home, spawn, back, rtp, tpa, tpahere, tpaccept, warp`).
+* Écran de configuration moderne à barre latérale (menu Mods ou `/gtp config`).
+* 3 modes audio : **GTA V**, **Défaut (Mod)** et **OFF** (`/gtp sound gta|default|off`).
 * Option pour figer le joueur (mouvements et caméra) pendant la transition.
-* Support des téléportations inter-dimensionnelles.
-* Effets sonores intégrés.
+* Support inter-dimensionnel + compatibilité Waystones & JourneyMap.
+* **12 langues incluses** : `en_us`, `fr_fr`, `zh_cn`, `zh_tw`, `es_es`, `de_de`, `pt_br`, `it_it`, `pl_pl`, `ru_ru`, `ja_jp`, `ko_kr`.
+* Compatible **serveur dédié** (classes client isolées).
 
 ### Commandes
 
 * `/gtp on` ou `/grandtp on` - Activer la transition.
 * `/gtp off` ou `/grandtp off` - Désactiver la transition.
 * `/gtp status` ou `/grandtp status` - Afficher l'état actuel du mod.
+* `/gtp config` - Ouvrir l'écran de configuration en jeu.
+* `/gtp sound gta|default|off` - Changer le mode audio.
 * `/gtp player_freeze on|off|status` - Activer/désactiver/vérifier le blocage du joueur pendant la transition.
 
 ### Crédits et Licence

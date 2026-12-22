@@ -4,6 +4,50 @@ All NeoForge port versions use the `neoforge-` prefix to distinguish them from t
 
 ---
 
+## neoforge-1.0.2
+
+### English
+
+#### Added
+- Per-dimension **Smooth Zoom** option for zoom-out and zoom-in phases (PR #7 by Baoshuo01).
+- Configurable modded teleport commands (`moddedTeleportCommands`) intercepted on the client when External Teleports is enabled (inspired by hennytechbenny's fork).
+- **Skip cinematic** keybind (`key.gtalike_teleport.skip`, default: **Space**, rebindable in Controls).
+- Global **Sequence speed** slider (`0.5x–3.0x`) in the Durations tab.
+- **Chunk load delay** slider (`0–100` ticks) in the Durations tab to wait for chunks after teleport before descending.
+- Optional **Respawn transition** (plays the cinematic transition after respawning).
+- **Cave ceiling clamp** (anti X-Ray) enabled by default to keep the camera below solid cave ceilings.
+- Simplified Chinese (`zh_cn`, PR #3 by Baoshuo01) plus 9 additional languages (`de_de`, `es_es`, `it_it`, `ja_jp`, `ko_kr`, `pl_pl`, `pt_br`, `ru_ru`, `zh_tw`) — **12 languages total, 138 keys each**.
+
+#### Fixed
+- NeoForge loader crash `Illegal version number specified neoforge-1.0.1` (Issues #4, #9, #10; PR #5): `neoforge.mods.toml` now uses pure SemVer (`1.0.2`) while keeping the `neoforge-` prefix for JAR and release naming.
+- Dedicated server startup crash due to client-side `Screen` loading (Issue #8): client-only registration and `IConfigScreenFactory` isolated in `GtaLikeTeleportClientEntry`.
+- Added client-side validation for server teleport payloads (`requestId > 0`, duplicate rejection, finite coordinates).
+
+#### Changed
+- Modernized and modularized the in-game config screen: left sidebar with item icons, scrollable content area, fixed footer, and clean per-page classes (General, Heights, Durations, Audio, Integrations).
+
+### Français
+
+#### Ajouts
+- Option **Smooth Zoom** (zoom fluide) par dimension pour le dézoom et le zoom (PR #7 par Baoshuo01).
+- Liste configurable de commandes de téléportation moddées (`moddedTeleportCommands`) interceptées côté client si les téléportations externes sont actives (inspiré du fork hennytechbenny).
+- Touche pour **passer la cinématique** (`key.gtalike_teleport.skip`, défaut : **Espace**, rebindable dans les Contrôles).
+- Slider global **Vitesse de séquence** (`0.5x–3.0x`) dans l'onglet Durées.
+- Slider **Délai chargement chunks** (`0–100` ticks) dans l'onglet Durées pour laisser les chunks charger après la téléportation avant la descente.
+- Option **Transition au respawn** (joue la transition cinématique lors de la réapparition).
+- **Anti X-Ray grotte** activé par défaut pour empêcher la caméra de traverser le plafond des grottes.
+- Chinois simplifié (`zh_cn`, PR #3 par Baoshuo01) et 9 langues supplémentaires (`de_de`, `es_es`, `it_it`, `ja_jp`, `ko_kr`, `pl_pl`, `pt_br`, `ru_ru`, `zh_tw`) — **12 langues au total, 138 clés chacune**.
+
+#### Corrections
+- Crash au chargement NeoForge `Illegal version number specified neoforge-1.0.1` (Issues #4, #9, #10 ; PR #5) : `neoforge.mods.toml` utilise désormais un SemVer pur (`1.0.2`) tout en conservant le préfixe `neoforge-` pour le JAR et la release.
+- Crash au démarrage sur serveur dédié dû au chargement de la classe client `Screen` (Issue #8) : initialisation client et `IConfigScreenFactory` isolées dans `GtaLikeTeleportClientEntry`.
+- Validation côté client des paquets serveur de téléportation (`requestId > 0`, rejet des doublons, coordonnées finies).
+
+#### Modifications
+- Refonte moderne et modulaire de l'écran de configuration : barre latérale gauche à icônes, zone centrale défilable, barre inférieure fixe et pages séparées (Général, Hauteurs, Durées, Audio, Intégrations).
+
+---
+
 ## neoforge-1.0.1
 
 ### English

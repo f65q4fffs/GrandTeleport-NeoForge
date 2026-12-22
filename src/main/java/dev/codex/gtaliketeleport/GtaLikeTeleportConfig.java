@@ -9,9 +9,16 @@ import java.io.StringReader;
 import java.io.OutputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.EnumMap;
 import java.util.HashMap;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Properties;
+import java.util.Set;
 
 public final class GtaLikeTeleportConfig {
     private static final String FILE_NAME = "grand_teleport.properties";
@@ -41,7 +48,19 @@ public final class GtaLikeTeleportConfig {
     private static final String CUSTOM_SOUND_VOLUME_KEY = "customSoundVolume";
     private static final String WARP_PLATE_TRANSITIONS_ENABLED_KEY = "warpPlateTransitionsEnabled";
     private static final String EXTERNAL_TELEPORT_TRANSITIONS_ENABLED_KEY = "externalTeleportTransitionsEnabled";
+    private static final String MODDED_TELEPORT_COMMANDS_KEY = "moddedTeleportCommands";
+    public static final String DEFAULT_MODDED_TELEPORT_COMMANDS = "home,spawn,back,rtp,tpa,tpahere,tpaccept,warp";
     private static final String FALLBACK_CHUNK_FADE_ENABLED_KEY = "fallbackChunkFadeEnabled";
+    private static final String SEQUENCE_SPEED_MULTIPLIER_KEY = "sequenceSpeedMultiplier";
+    private static final String RESPAWN_TRANSITION_ENABLED_KEY = "respawnTransitionEnabled";
+    private static final String ANTI_XRAY_CAVE_CLAMP_ENABLED_KEY = "antiXrayCaveClampEnabled";
+    private static final String CHUNK_LOAD_DELAY_TICKS_KEY = "chunkLoadDelayTicks";
+    private static final int MIN_CHUNK_LOAD_DELAY_TICKS = 0;
+    private static final int MAX_CHUNK_LOAD_DELAY_TICKS = 100;
+    private static final int DEFAULT_CHUNK_LOAD_DELAY_TICKS = 0;
+    private static final double MIN_SEQUENCE_SPEED = 0.5D;
+    private static final double MAX_SEQUENCE_SPEED = 3.0D;
+    private static final double DEFAULT_SEQUENCE_SPEED = 1.0D;
     private static final String CONFIG_LAYOUT_EDITOR_BUTTON_VISIBLE_KEY = "configLayoutEditorButtonVisible";
     private static final String CONFIG_LAYOUT_DEBUG_ENABLED_KEY = "configLayoutDebugEnabled";
     private static final String CONFIG_LAYOUT_ASPECT_LOCKED_KEY = "configLayoutAspectLocked";
@@ -69,6 +88,16 @@ public final class GtaLikeTeleportConfig {
     private static final String ENABLE_WAYSTONES_KEY = "enableWaystones";
     private static final String ENABLE_JOURNEYMAP_KEY = "enableJourneyMap";
     private static final String ENABLE_PORTALS_KEY = "enablePortals";
+    private static final Map<ZoomDimension, String> SMOOTH_ZOOM_OUT_KEYS = new HashMap<>();
+    private static final Map<ZoomDimension, String> SMOOTH_ZOOM_IN_KEYS = new HashMap<>();
+    static {
+        SMOOTH_ZOOM_OUT_KEYS.put(ZoomDimension.OVERWORLD, "smoothZoomOverworldOut");
+        SMOOTH_ZOOM_OUT_KEYS.put(ZoomDimension.NETHER, "smoothZoomNetherOut");
+        SMOOTH_ZOOM_OUT_KEYS.put(ZoomDimension.END, "smoothZoomEndOut");
+        SMOOTH_ZOOM_IN_KEYS.put(ZoomDimension.OVERWORLD, "smoothZoomOverworldIn");
+        SMOOTH_ZOOM_IN_KEYS.put(ZoomDimension.NETHER, "smoothZoomNetherIn");
+        SMOOTH_ZOOM_IN_KEYS.put(ZoomDimension.END, "smoothZoomEndIn");
+    }
     private static final String ENABLE_SATELLITE_CAMERA_FX_KEY = "enableSatelliteCameraFx";
     private static final String SATELLITE_GAMMA_STRENGTH_KEY = "satelliteGammaStrength";
     private static final String SATELLITE_GAMMA_DECAY_TICKS_KEY = "satelliteGammaDecayTicks";
@@ -92,7 +121,7 @@ public final class GtaLikeTeleportConfig {
     private static final double MAX_SATELLITE_UNIT = 1.0D;
     private static final double MIN_SATELLITE_SHADER_SCALE = 0.0D;
     private static final double MAX_SATELLITE_SHADER_SCALE = 3.0D;
-    private static final int CURRENT_CONFIG_VERSION = 8;
+    private static final int CURRENT_CONFIG_VERSION = 9;
     private static final String CONFIG_VERSION_KEY = "configVersion";
     private static final String DEFAULT_CONFIG_PROPERTIES = """
 configVersion=8
@@ -115,6 +144,12 @@ enableVanillaTp=true
 enableWaystones=true
 enableJourneyMap=true
 enablePortals=true
+smoothZoomOverworldOut=false
+smoothZoomNetherOut=false
+smoothZoomEndOut=false
+smoothZoomOverworldIn=false
+smoothZoomNetherIn=false
+smoothZoomEndIn=false
 bodyGlideHeight=0.5
 bodyGlideTicks=10
 configLayoutAspectLocked=false
@@ -217,7 +252,12 @@ zoomStageGlideTicks=13
     private static double customSoundVolume = DEFAULT_CUSTOM_SOUND_VOLUME;
     private static boolean warpPlateTransitionsEnabled = true;
     private static boolean externalTeleportTransitionsEnabled = true;
+    private static List<String> moddedTeleportCommands = parseCommandList(DEFAULT_MODDED_TELEPORT_COMMANDS);
     private static boolean fallbackChunkFadeEnabled = false;
+    private static double sequenceSpeedMultiplier = DEFAULT_SEQUENCE_SPEED;
+    private static boolean respawnTransitionEnabled = false;
+    private static boolean antiXrayCaveClampEnabled = true;
+    private static int chunkLoadDelayTicks = DEFAULT_CHUNK_LOAD_DELAY_TICKS;
     private static boolean configLayoutEditorButtonVisible = false;
     private static boolean configLayoutDebugEnabled = false;
     private static boolean configLayoutAspectLocked = true;
@@ -234,6 +274,14 @@ zoomStageGlideTicks=13
     private static boolean enableWaystones = true;
     private static boolean enableJourneyMap = true;
     private static boolean enablePortals = true;
+    private static final EnumMap<ZoomDimension, Boolean> smoothZoomOutEnabled = new EnumMap<>(ZoomDimension.class);
+    private static final EnumMap<ZoomDimension, Boolean> smoothZoomInEnabled = new EnumMap<>(ZoomDimension.class);
+    static {
+        for (ZoomDimension dim : ZoomDimension.values()) {
+            smoothZoomOutEnabled.put(dim, false);
+            smoothZoomInEnabled.put(dim, false);
+        }
+    }
     private static boolean enableSatelliteCameraFx = false;
     private static double satelliteGammaStrength = DEFAULT_SATELLITE_GAMMA_STRENGTH;
     private static double satelliteGammaDecayTicks = DEFAULT_SATELLITE_GAMMA_DECAY_TICKS;
@@ -414,6 +462,24 @@ zoomStageGlideTicks=13
 
     public static boolean setPortalsEnabled(boolean enabled) {
         enablePortals = enabled;
+        return save();
+    }
+
+    public static boolean isSmoothZoomOutEnabled(ZoomDimension dim) {
+        return smoothZoomOutEnabled.getOrDefault(sanitizeZoomDimension(dim), false);
+    }
+
+    public static boolean setSmoothZoomOutEnabled(ZoomDimension dim, boolean enabled) {
+        smoothZoomOutEnabled.put(sanitizeZoomDimension(dim), enabled);
+        return save();
+    }
+
+    public static boolean isSmoothZoomInEnabled(ZoomDimension dim) {
+        return smoothZoomInEnabled.getOrDefault(sanitizeZoomDimension(dim), false);
+    }
+
+    public static boolean setSmoothZoomInEnabled(ZoomDimension dim, boolean enabled) {
+        smoothZoomInEnabled.put(sanitizeZoomDimension(dim), enabled);
         return save();
     }
 
@@ -611,20 +677,20 @@ zoomStageGlideTicks=13
         return save();
     }
 
-    static boolean isCrossDimensionTravelEnabled() {
+    public static boolean isCrossDimensionTravelEnabled() {
         return crossDimensionTravelEnabled;
     }
 
-    static boolean setCrossDimensionTravelEnabled(boolean enabled) {
+    public static boolean setCrossDimensionTravelEnabled(boolean enabled) {
         crossDimensionTravelEnabled = enabled;
         return save();
     }
 
-    static boolean areZoomHeightsLinked() {
+    public static boolean areZoomHeightsLinked() {
         return areZoomHeightsLinked(ZoomDimension.OVERWORLD);
     }
 
-    static boolean areZoomHeightsLinked(ZoomDimension dimension) {
+    public static boolean areZoomHeightsLinked(ZoomDimension dimension) {
         return switch (sanitizeZoomDimension(dimension)) {
             case NETHER -> netherZoomHeightsLinked;
             case END -> endZoomHeightsLinked;
@@ -632,11 +698,11 @@ zoomStageGlideTicks=13
         };
     }
 
-    static double[] getZoomOutStageHeights() {
+    public static double[] getZoomOutStageHeights() {
         return getZoomOutStageHeights(ZoomDimension.OVERWORLD);
     }
 
-    static double[] getZoomOutStageHeights(ZoomDimension dimension) {
+    public static double[] getZoomOutStageHeights(ZoomDimension dimension) {
         return switch (sanitizeZoomDimension(dimension)) {
             case NETHER -> netherZoomOutStageHeights.clone();
             case END -> endZoomOutStageHeights.clone();
@@ -644,20 +710,20 @@ zoomStageGlideTicks=13
         };
     }
 
-    static double[] getZoomInStageHeights() {
+    public static double[] getZoomInStageHeights() {
         return getZoomInStageHeights(ZoomDimension.OVERWORLD);
     }
 
-    static double[] getZoomInStageHeights(ZoomDimension dimension) {
+    public static double[] getZoomInStageHeights(ZoomDimension dimension) {
         ZoomDimension safeDimension = sanitizeZoomDimension(dimension);
         return areZoomHeightsLinked(safeDimension) ? getZoomOutStageHeights(safeDimension) : getRawZoomInStageHeights(safeDimension);
     }
 
-    static double[] getRawZoomInStageHeights() {
+    public static double[] getRawZoomInStageHeights() {
         return getRawZoomInStageHeights(ZoomDimension.OVERWORLD);
     }
 
-    static double[] getRawZoomInStageHeights(ZoomDimension dimension) {
+    public static double[] getRawZoomInStageHeights(ZoomDimension dimension) {
         return switch (sanitizeZoomDimension(dimension)) {
             case NETHER -> netherZoomInStageHeights.clone();
             case END -> endZoomInStageHeights.clone();
@@ -665,11 +731,11 @@ zoomStageGlideTicks=13
         };
     }
 
-    static boolean setZoomStageHeights(boolean linked, double[] zoomOutHeights, double[] zoomInHeights) {
+    public static boolean setZoomStageHeights(boolean linked, double[] zoomOutHeights, double[] zoomInHeights) {
         return setZoomStageHeights(ZoomDimension.OVERWORLD, linked, zoomOutHeights, zoomInHeights);
     }
 
-    static boolean setZoomStageHeights(ZoomDimension dimension, boolean linked, double[] zoomOutHeights, double[] zoomInHeights) {
+    public static boolean setZoomStageHeights(ZoomDimension dimension, boolean linked, double[] zoomOutHeights, double[] zoomInHeights) {
         double[] sanitizedOut = sanitizeStageHeights(zoomOutHeights);
         double[] sanitizedIn = sanitizeStageHeights(linked ? sanitizedOut : zoomInHeights);
         switch (sanitizeZoomDimension(dimension)) {
@@ -692,70 +758,70 @@ zoomStageGlideTicks=13
         return save();
     }
 
-    static int[] getZoomOutStageTicks() {
+    public static int[] getZoomOutStageTicks() {
         return zoomOutStageTicks.clone();
     }
 
-    static int[] getZoomInStageTicks() {
+    public static int[] getZoomInStageTicks() {
         return zoomInStageTicks.clone();
     }
 
-    static boolean setZoomStageTicks(int[] zoomOutTicks, int[] zoomInTicks) {
+    public static boolean setZoomStageTicks(int[] zoomOutTicks, int[] zoomInTicks) {
         zoomOutStageTicks = sanitizeStageTicks(zoomOutTicks);
         zoomInStageTicks = sanitizeStageTicks(zoomInTicks);
         return save();
     }
 
-    static double getZoomStageGlideHeight() {
+    public static double getZoomStageGlideHeight() {
         return zoomStageGlideHeight;
     }
 
-    static boolean setZoomStageGlideHeight(double height) {
+    public static boolean setZoomStageGlideHeight(double height) {
         zoomStageGlideHeight = sanitizeZoomStageGlideHeight(height);
         return save();
     }
 
-    static int getZoomStageGlideTicks() {
+    public static int getZoomStageGlideTicks() {
         return zoomStageGlideTicks;
     }
 
-    static boolean setZoomStageGlideTicks(int ticks) {
+    public static boolean setZoomStageGlideTicks(int ticks) {
         zoomStageGlideTicks = sanitizeStageTicksValue(ticks);
         return save();
     }
 
-    static double getBodyCameraHeight() {
+    public static double getBodyCameraHeight() {
         return bodyCameraHeight;
     }
 
-    static boolean setBodyCameraHeight(double height) {
+    public static boolean setBodyCameraHeight(double height) {
         bodyCameraHeight = sanitizeBodyCameraHeight(height);
         return save();
     }
 
-    static double getBodyGlideHeight() {
+    public static double getBodyGlideHeight() {
         return bodyGlideHeight;
     }
 
-    static boolean setBodyGlideHeight(double height) {
+    public static boolean setBodyGlideHeight(double height) {
         bodyGlideHeight = sanitizeBodyGlideHeight(height);
         return save();
     }
 
-    static int getBodyGlideTicks() {
+    public static int getBodyGlideTicks() {
         return bodyGlideTicks;
     }
 
-    static boolean setBodyGlideTicks(int ticks) {
+    public static boolean setBodyGlideTicks(int ticks) {
         bodyGlideTicks = sanitizeStageTicksValue(ticks);
         return save();
     }
 
-    static int getLocalPlayerHideTicks() {
+    public static int getLocalPlayerHideTicks() {
         return localPlayerHideTicks;
     }
 
-    static boolean setLocalPlayerHideTicks(int ticks) {
+    public static boolean setLocalPlayerHideTicks(int ticks) {
         localPlayerHideTicks = sanitizeLocalPlayerHideTicks(ticks);
         return save();
     }
@@ -783,11 +849,11 @@ zoomStageGlideTicks=13
         return save();
     }
 
-    static double getCustomSoundVolume() {
+    public static double getCustomSoundVolume() {
         return customSoundVolume;
     }
 
-    static boolean setCustomSoundVolume(double volume) {
+    public static boolean setCustomSoundVolume(double volume) {
         customSoundVolume = sanitizeSoundVolume(volume);
         return save();
     }
@@ -796,7 +862,7 @@ zoomStageGlideTicks=13
         return warpPlateTransitionsEnabled;
     }
 
-    static boolean setWarpPlateTransitionsEnabled(boolean enabled) {
+    public static boolean setWarpPlateTransitionsEnabled(boolean enabled) {
         warpPlateTransitionsEnabled = enabled;
         return save();
     }
@@ -805,17 +871,134 @@ zoomStageGlideTicks=13
         return externalTeleportTransitionsEnabled;
     }
 
-    static boolean setExternalTeleportTransitionsEnabled(boolean enabled) {
+    public static boolean setExternalTeleportTransitionsEnabled(boolean enabled) {
         externalTeleportTransitionsEnabled = enabled;
         return save();
     }
 
-    static boolean isFallbackChunkFadeEnabled() {
+    public static List<String> getModdedTeleportCommands() {
+        return moddedTeleportCommands;
+    }
+
+    public static String getModdedTeleportCommandsCsv() {
+        return String.join(", ", moddedTeleportCommands);
+    }
+
+    public static boolean setModdedTeleportCommands(List<String> commands) {
+        moddedTeleportCommands = sanitizeCommandList(commands);
+        return save();
+    }
+
+    public static boolean setModdedTeleportCommandsFromCsv(String raw) {
+        moddedTeleportCommands = parseCommandList(raw);
+        return save();
+    }
+
+    private static List<String> parseCommandList(String raw) {
+        if (raw == null || raw.isBlank()) {
+            return Collections.emptyList();
+        }
+        Set<String> unique = new LinkedHashSet<>();
+        for (String token : raw.split(",")) {
+            String normalized = normalizeCommandName(token);
+            if (!normalized.isEmpty()) {
+                unique.add(normalized);
+            }
+        }
+        return Collections.unmodifiableList(new ArrayList<>(unique));
+    }
+
+    private static List<String> sanitizeCommandList(List<String> commands) {
+        if (commands == null || commands.isEmpty()) {
+            return Collections.emptyList();
+        }
+        Set<String> unique = new LinkedHashSet<>();
+        for (String token : commands) {
+            String normalized = normalizeCommandName(token);
+            if (!normalized.isEmpty()) {
+                unique.add(normalized);
+            }
+        }
+        return Collections.unmodifiableList(new ArrayList<>(unique));
+    }
+
+    private static String normalizeCommandName(String token) {
+        if (token == null) {
+            return "";
+        }
+        String trimmed = token.strip().toLowerCase(Locale.ROOT);
+        while (trimmed.startsWith("/")) {
+            trimmed = trimmed.substring(1).stripLeading();
+        }
+        return trimmed;
+    }
+
+    public static boolean isFallbackChunkFadeEnabled() {
         return fallbackChunkFadeEnabled;
     }
 
-    static boolean setFallbackChunkFadeEnabled(boolean enabled) {
+    public static boolean setFallbackChunkFadeEnabled(boolean enabled) {
         fallbackChunkFadeEnabled = enabled;
+        return save();
+    }
+
+    public static double getSequenceSpeedMultiplier() {
+        return sequenceSpeedMultiplier;
+    }
+
+    public static double getMinSequenceSpeed() {
+        return MIN_SEQUENCE_SPEED;
+    }
+
+    public static double getMaxSequenceSpeed() {
+        return MAX_SEQUENCE_SPEED;
+    }
+
+    public static double getDefaultSequenceSpeed() {
+        return DEFAULT_SEQUENCE_SPEED;
+    }
+
+    public static boolean setSequenceSpeedMultiplier(double speed) {
+        sequenceSpeedMultiplier = Math.round(clamp(speed, MIN_SEQUENCE_SPEED, MAX_SEQUENCE_SPEED) * 10.0D) / 10.0D;
+        return save();
+    }
+
+    public static boolean isRespawnTransitionEnabled() {
+        return respawnTransitionEnabled;
+    }
+
+    public static boolean setRespawnTransitionEnabled(boolean enabled) {
+        respawnTransitionEnabled = enabled;
+        return save();
+    }
+
+    public static boolean isAntiXrayCaveClampEnabled() {
+        return antiXrayCaveClampEnabled;
+    }
+
+    public static boolean setAntiXrayCaveClampEnabled(boolean enabled) {
+        antiXrayCaveClampEnabled = enabled;
+        return save();
+    }
+
+    public static int getChunkLoadDelayTicks() {
+        return chunkLoadDelayTicks;
+    }
+
+    public static int getMinChunkLoadDelayTicks() {
+        return MIN_CHUNK_LOAD_DELAY_TICKS;
+    }
+
+    public static int getMaxChunkLoadDelayTicks() {
+        return MAX_CHUNK_LOAD_DELAY_TICKS;
+    }
+
+    public static int getDefaultChunkLoadDelayTicks() {
+        return DEFAULT_CHUNK_LOAD_DELAY_TICKS;
+    }
+
+    public static boolean setChunkLoadDelayTicks(int ticks) {
+        chunkLoadDelayTicks = clamp(ticks, MIN_CHUNK_LOAD_DELAY_TICKS, MAX_CHUNK_LOAD_DELAY_TICKS);
         return save();
     }
 
@@ -873,11 +1056,11 @@ zoomStageGlideTicks=13
         return MIN_STAGE_GAP;
     }
 
-    static double[] getDefaultStageHeights() {
+    public static double[] getDefaultStageHeights() {
         return DEFAULT_STAGE_HEIGHTS.clone();
     }
 
-    static int[] getDefaultStageTicks() {
+    public static int[] getDefaultStageTicks() {
         return DEFAULT_STAGE_TICKS.clone();
     }
 
@@ -889,35 +1072,35 @@ zoomStageGlideTicks=13
         return MAX_STAGE_TICKS;
     }
 
-    static double getDefaultZoomStageGlideHeight() {
+    public static double getDefaultZoomStageGlideHeight() {
         return DEFAULT_ZOOM_STAGE_GLIDE_HEIGHT;
     }
 
-    static double getMinZoomStageGlideHeight() {
+    public static double getMinZoomStageGlideHeight() {
         return MIN_ZOOM_STAGE_GLIDE_HEIGHT;
     }
 
-    static double getMaxZoomStageGlideHeight() {
+    public static double getMaxZoomStageGlideHeight() {
         return MAX_ZOOM_STAGE_GLIDE_HEIGHT;
     }
 
-    static int getDefaultZoomStageGlideTicks() {
+    public static int getDefaultZoomStageGlideTicks() {
         return DEFAULT_ZOOM_STAGE_GLIDE_TICKS;
     }
 
-    static double getDefaultBodyCameraHeight() {
+    public static double getDefaultBodyCameraHeight() {
         return DEFAULT_BODY_CAMERA_HEIGHT;
     }
 
-    static double getMinBodyCameraHeight() {
+    public static double getMinBodyCameraHeight() {
         return MIN_BODY_CAMERA_HEIGHT;
     }
 
-    static double getMaxBodyCameraHeight() {
+    public static double getMaxBodyCameraHeight() {
         return MAX_BODY_CAMERA_HEIGHT;
     }
 
-    static double getDefaultBodyGlideHeight() {
+    public static double getDefaultBodyGlideHeight() {
         return DEFAULT_BODY_GLIDE_HEIGHT;
     }
 
@@ -929,11 +1112,11 @@ zoomStageGlideTicks=13
         return MAX_BODY_GLIDE_HEIGHT;
     }
 
-    static int getDefaultBodyGlideTicks() {
+    public static int getDefaultBodyGlideTicks() {
         return DEFAULT_BODY_GLIDE_TICKS;
     }
 
-    static int getDefaultLocalPlayerHideTicks() {
+    public static int getDefaultLocalPlayerHideTicks() {
         return DEFAULT_LOCAL_PLAYER_HIDE_TICKS;
     }
 
@@ -949,15 +1132,15 @@ zoomStageGlideTicks=13
         return DEFAULT_MINECRAFT_SOUND_VOLUME;
     }
 
-    static double getDefaultCustomSoundVolume() {
+    public static double getDefaultCustomSoundVolume() {
         return DEFAULT_CUSTOM_SOUND_VOLUME;
     }
 
-    static double getMinSoundVolume() {
+    public static double getMinSoundVolume() {
         return MIN_SOUND_VOLUME;
     }
 
-    static double getMaxSoundVolume() {
+    public static double getMaxSoundVolume() {
         return MAX_SOUND_VOLUME;
     }
 
@@ -1200,10 +1383,36 @@ zoomStageGlideTicks=13
                 EXTERNAL_TELEPORT_TRANSITIONS_ENABLED_KEY,
                 Boolean.toString(externalTeleportTransitionsEnabled)
         ));
+        moddedTeleportCommands = parseCommandList(properties.getProperty(
+                MODDED_TELEPORT_COMMANDS_KEY,
+                DEFAULT_MODDED_TELEPORT_COMMANDS
+        ));
         fallbackChunkFadeEnabled = Boolean.parseBoolean(properties.getProperty(
                 FALLBACK_CHUNK_FADE_ENABLED_KEY,
                 Boolean.toString(fallbackChunkFadeEnabled)
         ));
+        sequenceSpeedMultiplier = readClampedDouble(
+                properties,
+                SEQUENCE_SPEED_MULTIPLIER_KEY,
+                sequenceSpeedMultiplier,
+                MIN_SEQUENCE_SPEED,
+                MAX_SEQUENCE_SPEED
+        );
+        respawnTransitionEnabled = Boolean.parseBoolean(properties.getProperty(
+                RESPAWN_TRANSITION_ENABLED_KEY,
+                Boolean.toString(respawnTransitionEnabled)
+        ));
+        antiXrayCaveClampEnabled = Boolean.parseBoolean(properties.getProperty(
+                ANTI_XRAY_CAVE_CLAMP_ENABLED_KEY,
+                Boolean.toString(antiXrayCaveClampEnabled)
+        ));
+        chunkLoadDelayTicks = readClampedInt(
+                properties,
+                CHUNK_LOAD_DELAY_TICKS_KEY,
+                chunkLoadDelayTicks,
+                MIN_CHUNK_LOAD_DELAY_TICKS,
+                MAX_CHUNK_LOAD_DELAY_TICKS
+        );
         configLayoutEditorButtonVisible = Boolean.parseBoolean(properties.getProperty(
                 CONFIG_LAYOUT_EDITOR_BUTTON_VISIBLE_KEY,
                 Boolean.toString(configLayoutEditorButtonVisible)
@@ -1245,6 +1454,12 @@ zoomStageGlideTicks=13
         enableWaystones = Boolean.parseBoolean(properties.getProperty(ENABLE_WAYSTONES_KEY, Boolean.toString(enableWaystones)));
         enableJourneyMap = Boolean.parseBoolean(properties.getProperty(ENABLE_JOURNEYMAP_KEY, Boolean.toString(enableJourneyMap)));
         enablePortals = Boolean.parseBoolean(properties.getProperty(ENABLE_PORTALS_KEY, Boolean.toString(enablePortals)));
+        for (ZoomDimension dim : ZoomDimension.values()) {
+            String outKey = SMOOTH_ZOOM_OUT_KEYS.get(dim);
+            String inKey = SMOOTH_ZOOM_IN_KEYS.get(dim);
+            smoothZoomOutEnabled.put(dim, Boolean.parseBoolean(properties.getProperty(outKey, Boolean.toString(smoothZoomOutEnabled.get(dim)))));
+            smoothZoomInEnabled.put(dim, Boolean.parseBoolean(properties.getProperty(inKey, Boolean.toString(smoothZoomInEnabled.get(dim)))));
+        }
         enableSatelliteCameraFx = Boolean.parseBoolean(properties.getProperty(
                 ENABLE_SATELLITE_CAMERA_FX_KEY,
                 Boolean.toString(enableSatelliteCameraFx)
@@ -1403,6 +1618,12 @@ zoomStageGlideTicks=13
         if (previousVersion < 8) {
             syncSoundPackProperties(properties);
         }
+        if (previousVersion < 9) {
+            for (ZoomDimension dim : ZoomDimension.values()) {
+                properties.setProperty(SMOOTH_ZOOM_OUT_KEYS.get(dim), "false");
+                properties.setProperty(SMOOTH_ZOOM_IN_KEYS.get(dim), "false");
+            }
+        }
     }
 
     private static void syncSoundPackProperties(Properties properties) {
@@ -1552,7 +1773,12 @@ zoomStageGlideTicks=13
         properties.setProperty(CUSTOM_SOUND_VOLUME_KEY, Double.toString(customSoundVolume));
         properties.setProperty(WARP_PLATE_TRANSITIONS_ENABLED_KEY, Boolean.toString(warpPlateTransitionsEnabled));
         properties.setProperty(EXTERNAL_TELEPORT_TRANSITIONS_ENABLED_KEY, Boolean.toString(externalTeleportTransitionsEnabled));
+        properties.setProperty(MODDED_TELEPORT_COMMANDS_KEY, String.join(",", moddedTeleportCommands));
         properties.setProperty(FALLBACK_CHUNK_FADE_ENABLED_KEY, Boolean.toString(fallbackChunkFadeEnabled));
+        properties.setProperty(SEQUENCE_SPEED_MULTIPLIER_KEY, Double.toString(sequenceSpeedMultiplier));
+        properties.setProperty(RESPAWN_TRANSITION_ENABLED_KEY, Boolean.toString(respawnTransitionEnabled));
+        properties.setProperty(ANTI_XRAY_CAVE_CLAMP_ENABLED_KEY, Boolean.toString(antiXrayCaveClampEnabled));
+        properties.setProperty(CHUNK_LOAD_DELAY_TICKS_KEY, Integer.toString(chunkLoadDelayTicks));
         properties.setProperty(TRANSITION_PRESET_KEY, transitionPreset);
         properties.setProperty(SOUND_PACK_KEY, soundPack);
         properties.setProperty(ENABLE_SHUTTER_FLASH_KEY, Boolean.toString(enableShutterFlash));
@@ -1563,6 +1789,10 @@ zoomStageGlideTicks=13
         properties.setProperty(ENABLE_WAYSTONES_KEY, Boolean.toString(enableWaystones));
         properties.setProperty(ENABLE_JOURNEYMAP_KEY, Boolean.toString(enableJourneyMap));
         properties.setProperty(ENABLE_PORTALS_KEY, Boolean.toString(enablePortals));
+        for (ZoomDimension dim : ZoomDimension.values()) {
+            properties.setProperty(SMOOTH_ZOOM_OUT_KEYS.get(dim), Boolean.toString(smoothZoomOutEnabled.get(dim)));
+            properties.setProperty(SMOOTH_ZOOM_IN_KEYS.get(dim), Boolean.toString(smoothZoomInEnabled.get(dim)));
+        }
         properties.setProperty(ENABLE_SATELLITE_CAMERA_FX_KEY, Boolean.toString(enableSatelliteCameraFx));
         properties.setProperty(SATELLITE_GAMMA_STRENGTH_KEY, Double.toString(satelliteGammaStrength));
         properties.setProperty(SATELLITE_GAMMA_DECAY_TICKS_KEY, Double.toString(satelliteGammaDecayTicks));
