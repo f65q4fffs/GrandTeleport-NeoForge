@@ -6,6 +6,10 @@
 
 This project is an unofficial port of the original Fabric mod **Grand Teleport (GTP)** by **hookuru_** to the **NeoForge** ecosystem (Minecraft 1.21.1).
 
+Download the NeoForge port:
+* Modrinth: [https://modrinth.com/mod/grandteleport-neoforge](https://modrinth.com/mod/grandteleport-neoforge)
+* CurseForge: [https://www.curseforge.com/minecraft/mc-mods/grandteleport-neoforge](https://www.curseforge.com/minecraft/mc-mods/grandteleport-neoforge)
+
 The original mod (for Fabric) can be found here:
 * Modrinth: [https://modrinth.com/mod/gtp](https://modrinth.com/mod/gtp)
 * GitHub: [https://github.com/hookuru/GrandTeleport](https://github.com/hookuru/GrandTeleport)
@@ -52,6 +56,10 @@ When a player teleports (via `/tp`, `/teleport`, or other supported means), the 
 ## Français
 
 Ce projet est un portage non officiel du mod original **Grand Teleport (GTP)** de **hookuru_** pour l'écosystème **NeoForge** (Minecraft 1.21.1).
+
+Télécharger le portage NeoForge :
+* Modrinth : [https://modrinth.com/mod/grandteleport-neoforge](https://modrinth.com/mod/grandteleport-neoforge)
+* CurseForge : [https://www.curseforge.com/minecraft/mc-mods/grandteleport-neoforge](https://www.curseforge.com/minecraft/mc-mods/grandteleport-neoforge)
 
 Le mod d'origine (pour Fabric) peut être trouvé ici :
 * Modrinth : [https://modrinth.com/mod/gtp](https://modrinth.com/mod/gtp)
