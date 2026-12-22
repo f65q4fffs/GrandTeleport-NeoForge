@@ -4,6 +4,17 @@ on:
   push:
     tags:
       - 'v*'
+  workflow_dispatch:
+    inputs:
+      target:
+        description: 'Publish target (all, modrinth, or curseforge)'
+        required: false
+        default: 'all'
+        type: choice
+        options:
+          - all
+          - modrinth
+          - curseforge
 
 jobs:
   publish:
@@ -23,7 +34,14 @@ jobs:
         run: chmod +x ./gradlew
 
       - name: Build and publish
-        run: ./gradlew build modrinth curseforge
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.target }}" = "curseforge" ]; then
+            ./gradlew build curseforge
+          elif [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.target }}" = "modrinth" ]; then
+            ./gradlew build modrinth
+          else
+            ./gradlew build modrinth curseforge
+          fi
         env:
           MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
           CURSEFORGE_TOKEN: ${{ secrets.CURSEFORGE_TOKEN }}
