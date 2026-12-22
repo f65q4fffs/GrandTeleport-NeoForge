@@ -137,11 +137,18 @@ public final class GtaLikeTeleportClient {
             return true;
         }
 
-        if (!TeleportCommandMatcher.isTeleportCommand(command) || client.player == null || client.getConnection() == null) {
+        boolean isVanillaTeleport = TeleportCommandMatcher.isVanillaTeleportCommand(command);
+        boolean isModdedTeleport = !isVanillaTeleport && TeleportCommandMatcher.isModdedTeleportCommand(command);
+        if ((!isVanillaTeleport && !isModdedTeleport) || client.player == null || client.getConnection() == null) {
             return true;
         }
 
-        if (!GtaLikeTeleportConfig.isVanillaTpEnabled()) {
+        if (isVanillaTeleport && !GtaLikeTeleportConfig.isVanillaTpEnabled()) {
+            GtaLikeTeleportClientNetworking.sendBypassNextServerTeleport();
+            return true;
+        }
+
+        if (isModdedTeleport && !GtaLikeTeleportConfig.isExternalTeleportTransitionsEnabled()) {
             GtaLikeTeleportClientNetworking.sendBypassNextServerTeleport();
             return true;
         }

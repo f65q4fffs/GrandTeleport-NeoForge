@@ -1,23 +1,23 @@
-<h2>neoforge-1.0.1</h2>
+<h2>neoforge-1.0.2-beta.1</h2>
 
 <h3>English</h3>
 
 <p><strong>Added</strong></p>
 <ul>
-  <li>Three sound modes: GTA V, Default (Mod), and OFF (<code>/gtp sound gta|default|off</code>).</li>
-  <li>GitHub Actions CI/CD pipeline for automatic Modrinth and CurseForge publishing (triggered by <code>v*</code> tags).</li>
+  <li>Per-dimension Smooth Zoom option for zoom-out and zoom-in phases (PR #7 by Baoshuo01).</li>
+  <li>Configurable modded teleport commands (<code>moddedTeleportCommands</code>) intercepted on client when External Teleports is enabled (credits: hennytechbenny fork).</li>
+  <li>Simplified Chinese (<code>zh_cn</code>, PR #3 by Baoshuo01) and 9 additional common languages (<code>de_de</code>, <code>es_es</code>, <code>it_it</code>, <code>ja_jp</code>, <code>ko_kr</code>, <code>pl_pl</code>, <code>pt_br</code>, <code>ru_ru</code>, <code>zh_tw</code>) — 12 languages total.</li>
 </ul>
 
 <p><strong>Fixed</strong></p>
 <ul>
-  <li>Config screen: readable IconButton labels, restored layout, dynamically recalculated toggle columns.</li>
-  <li>Sounds: explicit separation between GTA V and default mod sound packs; fixed client config loading.</li>
-  <li>Config button available from the NeoForge Mods menu and via <code>/gtp config</code>.</li>
+  <li>NeoForge loader crash <code>Illegal version number specified neoforge-1.0.1</code> (Issues #4, #9, #10): <code>neoforge.mods.toml</code> now uses pure SemVer while keeping the <code>neoforge-</code> prefix for JAR/release naming.</li>
+  <li>Dedicated server startup crash due to client-side <code>Screen</code> loading (Issue #8): isolated client entry point into <code>GtaLikeTeleportClientEntry</code>.</li>
 </ul>
 
 <p><strong>Changed</strong></p>
 <ul>
-  <li>Version naming: mandatory <code>neoforge-</code> prefix for all NeoForge port releases.</li>
+  <li>Modernized and modularized the in-game config screen: left sidebar with item icons, scrollable content area, fixed footer, and clean per-page classes (General, Heights, Durations, Audio, Integrations).</li>
 </ul>
 
 <hr>
@@ -26,18 +26,18 @@
 
 <p><strong>Ajouts</strong></p>
 <ul>
-  <li>Modes sons en 3 états : GTA V, Default (Mod) et OFF (<code>/gtp sound gta|default|off</code>).</li>
-  <li>Pipeline CI/CD GitHub Actions pour publication automatique Modrinth et CurseForge (déclenchement par tag <code>v*</code>).</li>
+  <li>Option de zoom fluide (<em>Smooth Zoom</em>) par dimension pour le dézoom et le zoom (PR #7 par Baoshuo01).</li>
+  <li>Liste configurable de commandes de téléportation moddées (<code>moddedTeleportCommands</code>) interceptées côté client si les téléportations externes sont actives (crédits : fork hennytechbenny).</li>
+  <li>Chinois simplifié (<code>zh_cn</code>, PR #3 par Baoshuo01) et 9 autres langues courantes (<code>de_de</code>, <code>es_es</code>, <code>it_it</code>, <code>ja_jp</code>, <code>ko_kr</code>, <code>pl_pl</code>, <code>pt_br</code>, <code>ru_ru</code>, <code>zh_tw</code>) — 12 langues au total.</li>
 </ul>
 
 <p><strong>Corrections</strong></p>
 <ul>
-  <li>Écran de configuration : labels IconButton lisibles, layout restauré, colonnes toggle recalculées.</li>
-  <li>Sons : séparation explicite des packs GTA V et sons par défaut du mod ; chargement config client corrigé.</li>
-  <li>Bouton Config accessible depuis le menu Mods NeoForge et via <code>/gtp config</code>.</li>
+  <li>Crash au chargement NeoForge <code>Illegal version number specified neoforge-1.0.1</code> (Issues #4, #9, #10) : <code>neoforge.mods.toml</code> utilise désormais un SemVer pur tout en conservant le préfixe <code>neoforge-</code> pour le JAR et la release.</li>
+  <li>Crash au démarrage sur serveur dédié dû au chargement de la classe client <code>Screen</code> (Issue #8) : isolation de l'initialisation client dans <code>GtaLikeTeleportClientEntry</code>.</li>
 </ul>
 
 <p><strong>Modifications</strong></p>
 <ul>
-  <li>Nomenclature des versions : préfixe obligatoire <code>neoforge-</code> pour toutes les releases du port.</li>
+  <li>Refonte moderne et modulaire de l'écran de configuration : barre latérale avec icônes, zone de contenu défilable, barre inférieure fixe et pages séparées (Général, Hauteurs, Durées, Audio, Intégrations).</li>
 </ul>

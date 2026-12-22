@@ -1,21 +1,27 @@
 package dev.codex.gtaliketeleport;
 
+import dev.codex.gtaliketeleport.network.GtaLikeTeleportNetworkPayloads;
+import dev.codex.gtaliketeleport.network.GtaLikeTeleportServerNetworking;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
-import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.fml.loading.FMLEnvironment;
-import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
+import net.neoforged.neoforge.network.handling.IPayloadContext;
+import net.neoforged.neoforge.network.registration.PayloadRegistrar;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+
+import java.util.function.BiConsumer;
 
 @Mod(GtaLikeTeleport.MOD_ID)
 public final class GtaLikeTeleport {
     public static final String MOD_ID = "gtalike_teleport";
     public static final Logger LOGGER = LogManager.getLogger("GrandTeleport");
+    private static BiConsumer<GtaLikeTeleportNetworkPayloads.StartServerTeleportPayload, IPayloadContext> clientTeleportHandler = (payload, context) -> {};
 
     public GtaLikeTeleport(IEventBus modEventBus, ModContainer modContainer) {
         LOGGER.info("Initializing Grand Teleport (GTP) for NeoForge 1.21.1");
@@ -28,33 +34,31 @@ public final class GtaLikeTeleport {
 
         // Register server-side event listener on NeoForge event bus
         NeoForge.EVENT_BUS.register(GtaLikeTeleportServer.class);
-
-        // Register client setup if we are on the physical client side
-        if (FMLEnvironment.dist == Dist.CLIENT) {
-            modEventBus.addListener(this::clientSetup);
-            modContainer.registerExtensionPoint(IConfigScreenFactory.class, (container, parent) -> new GtaLikeTeleportConfigScreen(parent));
-        }
     }
 
-    private void registerNetwork(final net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent event) {
-        final net.neoforged.neoforge.network.registration.PayloadRegistrar registrar = event.registrar(MOD_ID).versioned("1.0.0");
+    public static void setClientTeleportHandler(BiConsumer<GtaLikeTeleportNetworkPayloads.StartServerTeleportPayload, IPayloadContext> handler) {
+        clientTeleportHandler = handler != null ? handler : (payload, context) -> {};
+    }
+
+    private void registerNetwork(final RegisterPayloadHandlersEvent event) {
+        final PayloadRegistrar registrar = event.registrar(MOD_ID).versioned("1.0.0");
 
         registrar.playToClient(
-                dev.codex.gtaliketeleport.network.GtaLikeTeleportNetworkPayloads.StartServerTeleportPayload.TYPE,
-                dev.codex.gtaliketeleport.network.GtaLikeTeleportNetworkPayloads.StartServerTeleportPayload.CODEC,
-                dev.codex.gtaliketeleport.network.GtaLikeTeleportClientNetworking::handleStartTeleport
+                GtaLikeTeleportNetworkPayloads.StartServerTeleportPayload.TYPE,
+                GtaLikeTeleportNetworkPayloads.StartServerTeleportPayload.CODEC,
+                (payload, context) -> clientTeleportHandler.accept(payload, context)
         );
 
         registrar.playToServer(
-                dev.codex.gtaliketeleport.network.GtaLikeTeleportNetworkPayloads.ServerTeleportAckPayload.TYPE,
-                dev.codex.gtaliketeleport.network.GtaLikeTeleportNetworkPayloads.ServerTeleportAckPayload.CODEC,
-                dev.codex.gtaliketeleport.network.GtaLikeTeleportServerNetworking::handleTeleportAck
+                GtaLikeTeleportNetworkPayloads.ServerTeleportAckPayload.TYPE,
+                GtaLikeTeleportNetworkPayloads.ServerTeleportAckPayload.CODEC,
+                GtaLikeTeleportServerNetworking::handleTeleportAck
         );
 
         registrar.playToServer(
-                dev.codex.gtaliketeleport.network.GtaLikeTeleportNetworkPayloads.BypassNextServerTeleportPayload.TYPE,
-                dev.codex.gtaliketeleport.network.GtaLikeTeleportNetworkPayloads.BypassNextServerTeleportPayload.CODEC,
-                dev.codex.gtaliketeleport.network.GtaLikeTeleportServerNetworking::handleBypassNextServerTeleport
+                GtaLikeTeleportNetworkPayloads.BypassNextServerTeleportPayload.TYPE,
+                GtaLikeTeleportNetworkPayloads.BypassNextServerTeleportPayload.CODEC,
+                GtaLikeTeleportServerNetworking::handleBypassNextServerTeleport
         );
     }
 
@@ -64,11 +68,4 @@ public final class GtaLikeTeleport {
             GtaLikeTeleportConfig.load();
         }
     }
-
-    private void clientSetup(final FMLClientSetupEvent event) {
-        LOGGER.info("Grand Teleport Client Setup");
-        dev.codex.gtaliketeleport.client.GtaLikeTeleportClient.init();
-        NeoForge.EVENT_BUS.register(dev.codex.gtaliketeleport.client.GtaLikeTeleportClient.class);
-    }
-
 }
