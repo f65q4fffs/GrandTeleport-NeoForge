@@ -221,6 +221,7 @@ modrinth {
     gameVersions = [minecraft_version]
     loaders = ['neoforge']
     changelog = modrinthChangelog
+    syncBodyFrom = rootProject.file('README.md').text
 }
 
 tasks.register('curseforge', net.darkhax.curseforgegradle.TaskPublishCurseForge) {
