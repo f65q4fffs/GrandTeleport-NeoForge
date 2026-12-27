@@ -4,6 +4,7 @@ import dev.codex.gtaliketeleport.DimensionIds;
 import dev.codex.gtaliketeleport.network.GtaLikeTeleportNetworkPayloads.*;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.phys.Vec3;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 
@@ -29,11 +30,21 @@ public final class GtaLikeTeleportClientNetworking {
     }
 
     public static void sendServerTeleportAck(long requestId) {
-        PacketDistributor.sendToServer(new ServerTeleportAckPayload(requestId));
+        sendToServerQuietly(new ServerTeleportAckPayload(requestId));
     }
 
     public static void sendBypassNextServerTeleport() {
-        PacketDistributor.sendToServer(new BypassNextServerTeleportPayload());
+        sendToServerQuietly(new BypassNextServerTeleportPayload());
+    }
+
+    // On a server without this mod the channels are optional and never
+    // negotiated, so sendToServer throws UnsupportedOperationException.
+    // The transition itself is client-side, so dropping these packets is safe.
+    private static void sendToServerQuietly(CustomPacketPayload payload) {
+        try {
+            PacketDistributor.sendToServer(payload);
+        } catch (UnsupportedOperationException ignored) {
+        }
     }
 
     public static Vec3 targetFeet(StartServerTeleportPayload payload) {

@@ -13,14 +13,10 @@
     "ClientPacketListenerMixin",
     "ConnectionMixin",
     "EntityRendererMixin",
-    "GameRendererAccessor",
-    "GameRendererMixin",
     "JourneyMapClientNetworkDispatcherMixin",
     "LevelRendererMixin",
     "MinecraftMixin",
-    "MouseHandlerMixin",
-    "PostChainAccessor",
-    "PostPassAccessor"
+    "MouseHandlerMixin"
   ],
   "injectors": {
     "defaultRequire": 1

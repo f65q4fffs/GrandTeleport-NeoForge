@@ -4,6 +4,54 @@ All NeoForge port versions use the `neoforge-` prefix to distinguish them from t
 
 ---
 
+## 1.21.4-neoforge-1.0.0-beta.1
+
+### English
+
+#### Added
+- **Initial port to Minecraft 1.21.4 (NeoForge 21.4.161)**, including all features from `neoforge-1.0.2`:
+  - Modern sidebar config screen (General, Heights, Durations, Audio, Integrations).
+  - Per-dimension **Smooth Zoom** easing curves (Overworld, Nether, End).
+  - Configurable modded teleport commands (`moddedTeleportCommands`).
+  - **Skip cinematic** keybind (default: **Space**), **Sequence speed** (`0.5x–3.0x`), **Chunk load delay** (`0–100` ticks), **Respawn transition**, and **Cave ceiling clamp** (anti X-Ray).
+  - **12 languages included** (`en_us`, `fr_fr`, `zh_cn`, `zh_tw`, `es_es`, `de_de`, `pt_br`, `it_it`, `pl_pl`, `ru_ru`, `ja_jp`, `ko_kr`).
+  - New GTA VI-inspired mod icon (`icon.png`, `logoFile` enabled).
+- **Client-only multiplayer compatibility** (PR #11 by liCells): network channels are now `.optional()`, allowing players with Grand Teleport installed only on the client to join NeoForge servers without the mod.
+
+#### Fixed / Adapted for 1.21.4
+- Adapted `RelativeMovement` → `Relative` and `ServerPlayer.teleportTo(..., boolean resetCamera)`.
+- Adapted `ClientInput.keyPresses = Input.EMPTY`, `getDeltaTracker()`, `displayClientMessage()`, `isSolidRender()`, and `GuiGraphics.blit(RenderType::guiTextured, ...)`.
+- Updated `EntityRendererMixin` (removed `float yaw` parameter from `EntityRenderDispatcher.render`).
+- Updated `LevelRendererMixin` (`renderClouds` → `addCloudsPass`).
+- Removed obsolete `1.21.1` shader mixins (`GameRendererAccessor`, `GameRendererMixin`, `PostChainAccessor`, `PostPassAccessor`); satellite post-effect VFX remain paused on `1.21.4`.
+
+#### Notes
+- This is a **beta** release for Minecraft `1.21.4`. Tested with Sodium, Iris, Distant Horizons, and Xaero.
+
+### Français
+
+#### Ajouts
+- **Portage initial vers Minecraft 1.21.4 (NeoForge 21.4.161)**, incluant toutes les fonctionnalités de `neoforge-1.0.2` :
+  - Écran de configuration moderne à barre latérale (Général, Hauteurs, Durées, Audio, Intégrations).
+  - Option **Smooth Zoom** (zoom fluide) par dimension (Overworld, Nether, End).
+  - Interception configurable des commandes de téléportation moddées (`moddedTeleportCommands`).
+  - Touche pour **passer la cinématique** (défaut : **Espace**), **Vitesse de séquence** (`0.5x–3.0x`), **Délai chargement chunks** (`0–100` ticks), **Transition au respawn** et **Anti X-Ray grotte**.
+  - **12 langues incluses** (`en_us`, `fr_fr`, `zh_cn`, `zh_tw`, `es_es`, `de_de`, `pt_br`, `it_it`, `pl_pl`, `ru_ru`, `ja_jp`, `ko_kr`).
+  - Nouvelle icône inspirée de GTA VI (`icon.png`, `logoFile` activé).
+- **Compatibilité multijoueur client-only** (PR #11 par liCells) : les canaux réseau sont désormais `.optional()`, permettant aux joueurs ayant le mod uniquement côté client de rejoindre un serveur NeoForge sans Grand Teleport.
+
+#### Corrections / Adaptations 1.21.4
+- Adaptation de `RelativeMovement` → `Relative` et `ServerPlayer.teleportTo(..., boolean resetCamera)`.
+- Adaptation de `ClientInput.keyPresses = Input.EMPTY`, `getDeltaTracker()`, `displayClientMessage()`, `isSolidRender()` et `GuiGraphics.blit(RenderType::guiTextured, ...)`.
+- Mise à jour de `EntityRendererMixin` (retrait du paramètre `float yaw` de `EntityRenderDispatcher.render`).
+- Mise à jour de `LevelRendererMixin` (`renderClouds` → `addCloudsPass`).
+- Suppression des mixins shader `1.21.1` obsolètes (`GameRendererAccessor`, `GameRendererMixin`, `PostChainAccessor`, `PostPassAccessor`) ; les VFX post-effect satellite restent en pause sur `1.21.4`.
+
+#### Notes
+- Il s'agit d'une version **bêta** pour Minecraft `1.21.4`. Testée avec Sodium, Iris, Distant Horizons et Xaero.
+
+---
+
 ## neoforge-1.0.2
 
 ### English

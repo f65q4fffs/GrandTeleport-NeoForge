@@ -41,7 +41,10 @@ public final class GtaLikeTeleport {
     }
 
     private void registerNetwork(final RegisterPayloadHandlersEvent event) {
-        final PayloadRegistrar registrar = event.registrar(MOD_ID).versioned("1.0.0");
+        // Optional channels: a client-only install must still be able to join
+        // servers that do not have this mod. Server-side teleport sync is
+        // only negotiated when the server also has the mod installed.
+        final PayloadRegistrar registrar = event.registrar(MOD_ID).versioned("1.0.0").optional();
 
         registrar.playToClient(
                 GtaLikeTeleportNetworkPayloads.StartServerTeleportPayload.TYPE,

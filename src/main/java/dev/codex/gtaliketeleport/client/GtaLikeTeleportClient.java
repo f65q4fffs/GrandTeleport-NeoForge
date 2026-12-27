@@ -23,6 +23,7 @@ import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.entity.player.Input;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -73,12 +74,7 @@ public final class GtaLikeTeleportClient {
         if (TeleportTransitionController.shouldBlockPlayerInput()) {
             event.getInput().leftImpulse = 0.0F;
             event.getInput().forwardImpulse = 0.0F;
-            event.getInput().up = false;
-            event.getInput().down = false;
-            event.getInput().left = false;
-            event.getInput().right = false;
-            event.getInput().jumping = false;
-            event.getInput().shiftKeyDown = false;
+            event.getInput().keyPresses = Input.EMPTY;
         }
     }
 
@@ -86,7 +82,7 @@ public final class GtaLikeTeleportClient {
     public static void onRenderGuiPost(RenderGuiEvent.Post event) {
         Minecraft client = Minecraft.getInstance();
         if (client.level != null && client.player != null) {
-            TeleportStepEffectRenderer.render(event.getGuiGraphics(), client.getTimer());
+            TeleportStepEffectRenderer.render(event.getGuiGraphics(), client.getDeltaTracker());
         }
     }
 
@@ -725,7 +721,7 @@ public final class GtaLikeTeleportClient {
 
     private static void sendFeedback(Minecraft client, Component message) {
         if (client.player != null) {
-            client.player.sendSystemMessage(message);
+            client.player.displayClientMessage(message, false);
         }
     }
 

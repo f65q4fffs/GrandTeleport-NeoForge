@@ -6,7 +6,7 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.world.entity.RelativeMovement;
+import net.minecraft.world.entity.Relative;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import dev.codex.gtaliketeleport.network.GtaLikeTeleportNetworkPayloads;
@@ -40,7 +40,7 @@ public final class GtaLikeTeleportServer {
             double x,
             double y,
             double z,
-            Set<RelativeMovement> relatives,
+            Set<Relative> relatives,
             float yaw,
             float pitch,
             boolean resetCamera
@@ -61,11 +61,11 @@ public final class GtaLikeTeleportServer {
                 GtaLikeTeleportNetworkPayloads.SOURCE_EXTERNAL,
                 targetFeet,
                 level.dimension(),
-                () -> player.teleportTo(level, x, y, z, relatives, yaw, pitch)
+                () -> player.teleportTo(level, x, y, z, relatives, yaw, pitch, resetCamera)
         );
     }
 
-    private static Vec3 resolveTargetFeet(ServerPlayer player, double x, double y, double z, Set<RelativeMovement> relatives) {
+    private static Vec3 resolveTargetFeet(ServerPlayer player, double x, double y, double z, Set<Relative> relatives) {
         return new Vec3(x, y, z);
     }
     static boolean scheduleServerTransition(ServerPlayer player, int source, Vec3 targetFeet, Runnable action) {

@@ -20,7 +20,6 @@ public abstract class EntityRendererMixin {
             double x,
             double y,
             double z,
-            float yaw,
             float tickProgress,
             PoseStack poseStack,
             MultiBufferSource bufferSource,

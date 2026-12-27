@@ -44,7 +44,7 @@ public abstract class CameraMixin {
         BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
         for (int y = minY; y <= maxY; y++) {
             cursor.set(blockX, y, blockZ);
-            if (level.getBlockState(cursor).isSolidRender(level, cursor)) {
+            if (level.getBlockState(cursor).isSolidRender()) {
                 double clampedY = Math.max(startY + 0.1D, y - 0.35D);
                 return new Vec3(desiredPos.x, Math.min(desiredPos.y, clampedY), desiredPos.z);
             }

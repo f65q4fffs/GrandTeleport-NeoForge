@@ -2,6 +2,7 @@ package dev.codex.gtaliketeleport.widget;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.narration.NarratedElementType;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
@@ -56,7 +57,7 @@ public final class DimensionIconButton extends AbstractWidget {
 
     private static void drawTextureIcon(GuiGraphics context, int x, int y, double scale, ResourceLocation texture) {
         int size = Math.max(4, (int) Math.round(16.0D * scale));
-        context.blit(texture, x, y, 0.0F, 0.0F, size, size, 16, 16);
+        context.blit(RenderType::guiTextured, texture, x, y, 0.0F, 0.0F, size, size, 16, 16);
     }
 
     @Override
