@@ -4,6 +4,28 @@ All NeoForge port versions use the `neoforge-` prefix to distinguish them from t
 
 ---
 
+## 1.21.1-neoforge-1.0.3
+
+### English
+
+#### Fixed
+- **Client-only multiplayer compatibility** (PR #11 — huge thanks to **liCells**!): network channels are now registered as `.optional()`, allowing players with Grand Teleport installed only on the client to join NeoForge servers without the mod (and preventing `UnsupportedOperationException` on finishing sends).
+
+#### Changed
+- Updated the in-game mod icon to the new GTA VI-inspired artwork (`256x256`) and enabled `logoFile` in `neoforge.mods.toml`.
+- Added Modrinth & CurseForge download links to `README.md` with automatic Modrinth description sync.
+
+### Français
+
+#### Corrections
+- **Compatibilité multijoueur client-only** (PR #11 — un grand merci à **liCells** !) : les canaux réseau sont désormais enregistrés en `.optional()`, permettant aux joueurs ayant Grand Teleport uniquement côté client de rejoindre des serveurs NeoForge sans le mod (et évitant l'`UnsupportedOperationException` à la fin des transitions).
+
+#### Modifications
+- Nouvelle icône en jeu inspirée de GTA VI (`256x256`) et activation de `logoFile` dans `neoforge.mods.toml`.
+- Ajout des liens Modrinth et CurseForge dans `README.md` avec synchronisation automatique sur Modrinth.
+
+---
+
 ## neoforge-1.0.2
 
 ### English
