@@ -4,7 +4,14 @@
 
 ## English
 
-This project is an unofficial port of the original Fabric mod **Grand Teleport (GTP)** by **hookuru_** to the **NeoForge** ecosystem (Minecraft 1.21.1).
+This project is an unofficial port of the original Fabric mod **Grand Teleport (GTP)** by **hookuru_** to the **NeoForge** ecosystem (**Minecraft 1.21.1** & **1.21.4**).
+
+### Supported Versions
+
+| Minecraft | Loader | Status | Latest | Branch |
+| --- | --- | --- | --- | --- |
+| **1.21.1** | NeoForge | Stable | `1.21.1-neoforge-1.0.3` | `mc/1.21.1` / `main` |
+| **1.21.4** | NeoForge | Beta | `1.21.4-neoforge-1.0.0-beta.1` | `develop/1.21.4` |
 
 Download the NeoForge port:
 * Modrinth: [https://modrinth.com/mod/grandteleport-neoforge](https://modrinth.com/mod/grandteleport-neoforge)
@@ -33,7 +40,7 @@ When a player teleports (via `/tp`, `/teleport`, or other supported means), the 
 * Option to freeze the player (movement and camera rotation) during the transition.
 * Inter-dimensional teleportation support + Waystones & JourneyMap compatibility.
 * **12 languages included**: `en_us`, `fr_fr`, `zh_cn`, `zh_tw`, `es_es`, `de_de`, `pt_br`, `it_it`, `pl_pl`, `ru_ru`, `ja_jp`, `ko_kr`.
-* Safe on **dedicated servers** (client-only classes isolated).
+* Safe on **dedicated servers** & **client-only multiplayer** (optional network channels — works on NeoForge servers without the mod).
 
 ### Commands
 
@@ -55,7 +62,14 @@ When a player teleports (via `/tp`, `/teleport`, or other supported means), the 
 
 ## Français
 
-Ce projet est un portage non officiel du mod original **Grand Teleport (GTP)** de **hookuru_** pour l'écosystème **NeoForge** (Minecraft 1.21.1).
+Ce projet est un portage non officiel du mod original **Grand Teleport (GTP)** de **hookuru_** pour l'écosystème **NeoForge** (**Minecraft 1.21.1** & **1.21.4**).
+
+### Versions supportées
+
+| Minecraft | Loader | Statut | Dernière | Branche |
+| --- | --- | --- | --- | --- |
+| **1.21.1** | NeoForge | Stable | `1.21.1-neoforge-1.0.3` | `mc/1.21.1` / `main` |
+| **1.21.4** | NeoForge | Bêta | `1.21.4-neoforge-1.0.0-beta.1` | `develop/1.21.4` |
 
 Télécharger le portage NeoForge :
 * Modrinth : [https://modrinth.com/mod/grandteleport-neoforge](https://modrinth.com/mod/grandteleport-neoforge)
@@ -84,7 +98,7 @@ Lorsque le joueur se téléporte (via `/tp`, `/teleport` ou d'autres moyens supp
 * Option pour figer le joueur (mouvements et caméra) pendant la transition.
 * Support inter-dimensionnel + compatibilité Waystones & JourneyMap.
 * **12 langues incluses** : `en_us`, `fr_fr`, `zh_cn`, `zh_tw`, `es_es`, `de_de`, `pt_br`, `it_it`, `pl_pl`, `ru_ru`, `ja_jp`, `ko_kr`.
-* Compatible **serveur dédié** (classes client isolées).
+* Compatible **serveur dédié** & **multijoueur client-only** (canaux réseau optionnels — fonctionne sur un serveur NeoForge sans le mod).
 
 ### Commandes
 
