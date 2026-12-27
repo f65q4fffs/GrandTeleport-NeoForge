@@ -11,6 +11,7 @@
 - Publication (`.github/workflows/publish.yml`) :
   - Déclenchée sur tag `v*` ou manuellement via `workflow_dispatch` (`target`: `all` | `modrinth` | `curseforge`).
   - Exige `CHANGELOG.md` (Markdown bilingue EN/FR pour Modrinth) et `CHANGELOG_CURSEFORGE.html` (HTML bilingue EN/FR, version courante uniquement pour CurseForge).
+  - Mettre à jour le tableau **Supported Versions / Versions supportées** de `README.md` à chaque nouvelle release ou nouvelle version Minecraft.
   - Exige les secrets GitHub `MODRINTH_TOKEN` (`CREATE_VERSION` + `PROJECT_WRITE` pour `modrinthSyncBody`) et `CURSEFORGE_TOKEN`.
   - `README.md` est synchronisé vers Modrinth via `modrinthSyncBody` (utiliser des URLs absolues GitHub pour `preview.gif` et `LICENSE`).
   - CurseForge exige `addModLoader('NeoForge')` et `addEnvironment('Client', 'Server')` (erreur API `1021` sinon).
